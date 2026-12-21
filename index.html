@@ -41,7 +41,7 @@
     <p class="eyebrow">Scientific machine learning · Computational materials science · Deep learning · ML systems · LLM agents</p>
     <h1>Sunraj Patel</h1>
     <p class="intro">I'm a final-year B.Tech student in Materials Science and Engineering at IIT Kanpur, with a minor in Machine Learning. My research asks how models can carry enough scientific structure to <span class="circ">stay reliable</span> outside the data they were trained on: physics built into neural networks, ML screening <span class="uline">checked against first-principles calculations</span>, and evaluation that doesn't leak.</p>
-    <p class="intro second">I also build systems: three PyTorch PRs (MPS, Inductor, AOTAutograd), a low-latency C++20 order-book engine for Nasdaq ITCH data, and LLM agents for scientific workflows.</p>
+    <p class="intro second">I also build systems: three PyTorch PRs (MPS, Inductor, AOTAutograd), an LLM inference engine for Apple Silicon, and a low-latency C++20 order book for Nasdaq ITCH data.</p>
     <ul class="stats" aria-label="At a glance">
       <li><b>1</b>journal paper</li>
       <li><b>1</b>arXiv preprint</li>
@@ -231,6 +231,46 @@
         <summary>
           <span class="when">Dec 2026</span>
           <span>
+            <h3>LLM inference engine on Apple Silicon</h3>
+            <span class="where">MLX · C++ (NEON) · FastAPI · AI-assisted build with Claude Code, designed and directed by me</span>
+            <span class="one">Paged KV cache with prefix sharing, continuous batching and int8/int4 quantization for Qwen2.5-0.5B, served through an OpenAI-compatible API.</span>
+          </span>
+          <span class="chev" aria-hidden="true">+</span>
+        </summary>
+        <div class="detail"><div class="body">
+          <ul class="tags"><li>Paged attention</li><li>Continuous batching</li><li>Quantization</li><li>MLX</li><li>NEON</li></ul>
+          <figure class="mini" aria-label="4-bit decode throughput, one request">
+            <figcaption>4-bit decode, one request, tokens/s (M3 Pro, decode phase only)</figcaption>
+            <div class="bar"><span>mlx_lm (4-bit)</span><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="v">326</span></div>
+            <div class="bar me"><span>This engine (int4)</span><span class="track"><span class="fill" style="display:block;width:67.5%"></span></span><span class="v">220</span></div>
+            <div class="bar"><span>llama.cpp (q4_k_m)</span><span class="track"><span class="fill" style="display:block;width:60.1%"></span></span><span class="v">196</span></div>
+          </figure>
+          <figure class="mini" aria-label="4-bit decode throughput, eight requests">
+            <figcaption>4-bit decode, eight requests, total tokens/s</figcaption>
+            <div class="bar"><span>mlx_lm (4-bit)</span><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="v">1494</span></div>
+            <div class="bar me"><span>This engine (int4)</span><span class="track"><span class="fill" style="display:block;width:55.1%"></span></span><span class="v">823</span></div>
+            <div class="bar"><span>llama.cpp (q4_k_m)</span><span class="track"><span class="fill" style="display:block;width:32.5%"></span></span><span class="v">485</span></div>
+          </figure>
+          <ul>
+            <li><b>Paged KV cache.</b> Keys and values live in 16-token blocks with ref-counted prefix sharing (chained block hashes), copy-on-write, and an LRU cache of finished prompt prefixes.</li>
+            <li><b>Scheduler.</b> Continuous batching with chunked prefill: new requests join the running batch at the next step. A static gang-scheduling mode is kept for comparison.</li>
+            <li><b>Quantization.</b> int8/int4 group-quantized weights, including the tied 152K-wide output head (988 → 525 → 278 MB), and an int8 KV cache. A separate C++ NEON path runs int8 decode on the CPU alone (about 66 tok/s in one short run).</li>
+            <li><b>Performance.</b> Profiling raised bf16 single-request decode from about 44 to 98 tok/s. At 4-bit the engine beats llama.cpp, but mlx_lm stays faster at every batch size, and at 8-bit, one request, llama.cpp is faster (179 vs 145). The quantization formats differ, so the comparison is close but not identical.</li>
+            <li><b>Serving and tools.</b> OpenAI-compatible server with streaming and logprobs, websocket telemetry, a 10-page web UI showing attention heads, the logit lens, block allocation and scheduling, and 38 tests.</li>
+          </ul>
+          <div class="gallery">
+            <figure><a href="img/engine/07-kv-cache.jpg" target="_blank" rel="noopener"><img src="img/engine/07-kv-cache.jpg" alt="Paged KV cache panel" loading="lazy"></a><figcaption>Paged KV cache serving concurrent requests; three blocks of a shared prompt are reused by all of them.</figcaption></figure>
+            <figure><a href="img/engine/09-scheduler-vs-static.jpg" target="_blank" rel="noopener"><img src="img/engine/09-scheduler-vs-static.jpg" alt="Scheduler compared with static batching" loading="lazy"></a><figcaption>Continuous batching on a live run, beside a simulated static scheduler for the same arrivals.</figcaption></figure>
+            <figure><a href="img/engine/04-attention.jpg" target="_blank" rel="noopener"><img src="img/engine/04-attention.jpg" alt="Attention heads panel" loading="lazy"></a><figcaption>A head in layer 9 completing a repeated phrase, with all 336 heads alongside.</figcaption></figure>
+            <figure><a href="img/engine/11-benchmarks.jpg" target="_blank" rel="noopener"><img src="img/engine/11-benchmarks.jpg" alt="Benchmarks panel" loading="lazy"></a><figcaption>Measured against mlx_lm and llama.cpp on the same machine.</figcaption></figure>
+          </div>
+        </div></div>
+      </details>
+
+      <details class="row">
+        <summary>
+          <span class="when">Dec 2026</span>
+          <span>
             <h3>PyTorch contributions: MPS, Inductor and AOTAutograd <span class="badge open">3 PRs</span></h3>
             <span class="where">Open source · Metal, C++, Python</span>
             <span class="one">Three fixes for silently wrong gradients and codegen bugs, each with regression tests.</span>
@@ -254,7 +294,7 @@
 
       <details class="row">
         <summary>
-          <span class="when">Dec 2026</span>
+          <span class="when">2025–2026</span>
           <span>
             <h3>Low-latency Nasdaq ITCH feed handler and order book</h3>
             <span class="where">C++20 · CMake · GoogleTest</span>
@@ -455,9 +495,9 @@
     <h3 class="colh" style="margin-top:34px">Technical skills</h3>
     <dl class="skills">
       <dt>Languages</dt><dd>Python, C/C++, Metal (MSL), SQL, MATLAB</dd>
-      <dt>ML and data</dt><dd>PyTorch (MPS, Inductor), scikit-learn, XGBoost, CatBoost, SHAP; PINNs, graph neural networks, diffusion models; grouped cross-validation</dd>
+      <dt>ML and data</dt><dd>PyTorch (MPS, Inductor), MLX, scikit-learn, XGBoost, CatBoost, SHAP; PINNs, graph neural networks, diffusion models; grouped cross-validation</dd>
       <dt>LLMs and agents</dt><dd>LangGraph, LangChain, MCP, GraphRAG, Pinecone, Neo4j; structured extraction from papers</dd>
-      <dt>Systems</dt><dd>Git, CMake, GoogleTest, Docker, AWS (EC2, S3), Flask, Linux, HPC clusters (Slurm, PBS)</dd>
+      <dt>Systems</dt><dd>Git, CMake, GoogleTest, pybind11, FastAPI, Docker, AWS (EC2, S3), Flask, Linux, HPC clusters (Slurm, PBS)</dd>
       <dt>Materials modelling</dt><dd>Quantum ESPRESSO, ALIGNN, MACE, Abaqus</dd>
     </dl>
   </div>

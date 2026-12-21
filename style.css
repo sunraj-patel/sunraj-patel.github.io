@@ -253,3 +253,11 @@ footer a { color: #f4f1eb; }
   .rrow { gap: 8px; }
   .courses { gap: 20px; }
 }
+
+/* ---------- Screenshot gallery ---------- */
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 6px; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
+.gallery a:hover img { border-color: var(--ink); }
+.gallery figcaption { font-size: 12px; color: var(--muted); line-height: 1.55; margin-top: 6px; }
+@media (max-width: 720px) { .gallery { grid-template-columns: 1fr; } }
