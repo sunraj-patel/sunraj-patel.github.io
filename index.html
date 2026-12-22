@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sunraj Patel: Scientific Machine Learning, Computational Materials Science, ML Systems</title>
 <meta name="description" content="Sunraj Patel, IIT Kanpur (Materials Science and Engineering, Minor in Machine Learning). Scientific machine learning, physics-informed neural networks, graph neural networks, DFT, materials informatics, LLM agents, and PyTorch open-source contributions.">
-<meta name="theme-color" content="#f4f1eb">
+<meta name="theme-color" content="#f4f1eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161a19" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Sunraj Patel">
 <meta property="og:description" content="Computational materials, scientific ML and ML systems. IIT Kanpur.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunraj-patel.github.io/">
+<meta property="og:image" content="https://sunraj-patel.github.io/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -30,6 +37,7 @@
       <a href="#resume">Resume</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="sun">☀</span><span class="moon">☾</span></button>
   </div>
 </header>
 
@@ -63,21 +71,27 @@
   <div class="wrap">
     <p class="eyebrow">Research</p>
     <h2>Models that respect the physics</h2>
-    <p class="section-lede">First-author or solo work, supervised by faculty. Select a project for methods and results.</p>
+    <p class="section-lede">First-author or solo work, supervised by faculty. Open a project for figures, methods and results.</p>
 
-    <div class="rows">
-
-      <details class="row">
-        <summary>
-          <span class="when">Aug–Nov 2025</span>
-          <span>
-            <h3>Physics-informed neural networks for crack-tip stresses <span class="badge pub">Published</span></h3>
-            <span class="where">IIT Kanpur · Prof. Krishanu Biswas</span>
-            <span class="one">Near-tip stress R² of 0.90 from sparse far-field data alone, against 0.19 for a plain network.</span>
-          </span>
-          <span class="chev" aria-hidden="true">+</span>
-        </summary>
-        <div class="detail"><div class="body">
+    <div class="filters" role="group" aria-label="Filter projects"><button class="chip on" data-f="all">All</button><button class="chip" data-f="materials">Materials</button><button class="chip" data-f="ml">ML</button><button class="chip" data-f="systems">Systems</button><button class="chip" data-f="llm">LLMs and agents</button></div>
+    <div class="grid">
+      <article class="card" data-tags="materials ml">
+        <a class="card-link" href="#p-pinn" aria-label="Open Physics-informed neural networks for crack-tip stresses">
+          <div class="cover stat" aria-hidden="true"><b>0.90</b><span>near-tip stress R², vs 0.19 for a plain network</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span>Aug–Nov 2025</span><span class="badge pub">Published</span></div>
+            <h3>Physics-informed neural networks for crack-tip stresses</h3>
+            <p class="one">Near-tip stress R² of 0.90 from sparse far-field data alone, against 0.19 for a plain network.</p>
+          </div>
+        </a>
+        <template id="p-pinn">
+          <header class="sheet-head">
+            <div class="card-meta"><span>Aug–Nov 2025</span><span class="badge pub">Published</span></div>
+            <h2>Physics-informed neural networks for crack-tip stresses</h2>
+            <p class="where">IIT Kanpur · Prof. Krishanu Biswas</p>
+          </header>
+          
+          <div class="sheet-body">
           <ul class="tags"><li>PINNs</li><li>PyTorch</li><li>Fracture mechanics</li><li>Abaqus</li></ul>
           <figure class="mini" aria-label="Near-tip stress R squared">
             <figcaption>Near-tip stress reconstruction, R²</figcaption>
@@ -92,20 +106,26 @@
             <a href="https://doi.org/10.1088/1402-4896/aeb580" target="_blank" rel="noopener">Paper (Physica Scripta) ↗</a>
             <a href="https://github.com/sunraj-patel/PINN-for-Stress-Analysis-in-In-Plane-Crack-Problems" target="_blank" rel="noopener">Code ↗</a>
           </div>
-        </div></div>
-      </details>
-
-      <details class="row">
-        <summary>
-          <span class="when">May–Jul 2026</span>
-          <span>
-            <h3>First-principles design maps for steel precipitates <span class="badge prep">In preparation</span></h3>
-            <span class="where">IISc Bangalore · Prof. Pikee Priya</span>
-            <span class="one">DFT on 20+ carbides and nitrides to rank strengthening precipitates for ferritic and austenitic steels.</span>
-          </span>
-          <span class="chev" aria-hidden="true">+</span>
-        </summary>
-        <div class="detail"><div class="body">
+        </div>
+        </template>
+      </article>
+      <article class="card" data-tags="materials">
+        <a class="card-link" href="#p-dft" aria-label="Open First-principles design maps for steel precipitates">
+          <div class="cover img"><img src="img/p/dft/cover.jpg" alt="" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="card-meta"><span>May–Jul 2026</span><span class="badge prep">In preparation</span><span class="nfig">6 figures</span></div>
+            <h3>First-principles design maps for steel precipitates</h3>
+            <p class="one">DFT on 20+ carbides and nitrides to rank strengthening precipitates for ferritic and austenitic steels.</p>
+          </div>
+        </a>
+        <template id="p-dft">
+          <header class="sheet-head">
+            <div class="card-meta"><span>May–Jul 2026</span><span class="badge prep">In preparation</span></div>
+            <h2>First-principles design maps for steel precipitates</h2>
+            <p class="where">IISc Bangalore · Prof. Pikee Priya</p>
+          </header>
+          <div class="carousel" data-n="6"><div class="track"><figure><img src="img/p/dft/01-workflow.jpg" alt="Workflow: DFT-relaxed structures yield mechanical, thermodynamic and interface descriptors, combined into design maps and a TOPSIS ranking." loading="lazy"><figcaption>Workflow: DFT-relaxed structures yield mechanical, thermodynamic and interface descriptors, combined into design maps and a TOPSIS ranking.</figcaption></figure><figure><img src="img/p/dft/02-convex-hulls-mn-mo.jpg" alt="Formation-energy convex hulls for Mn–C, Mn–N, Mo–C and Mo–N; stars mark metastable phases above the hull." loading="lazy"><figcaption>Formation-energy convex hulls for Mn–C, Mn–N, Mo–C and Mo–N; stars mark metastable phases above the hull.</figcaption></figure><figure><img src="img/p/dft/03-stiffness-map.jpg" alt="Bulk versus shear modulus for the carbide and nitride precipitates; Mo-based compounds show exceptional stiffness." loading="lazy"><figcaption>Bulk versus shear modulus for the carbide and nitride precipitates; Mo-based compounds show exceptional stiffness.</figcaption></figure><figure><img src="img/p/dft/04-ferrite-mismatch-map.jpg" alt="Interface compatibility with ferrite: shear-modulus mismatch against lattice mismatch from ZSL interface matching." loading="lazy"><figcaption>Interface compatibility with ferrite: shear-modulus mismatch against lattice mismatch from ZSL interface matching.</figcaption></figure><figure><img src="img/p/dft/05-ferrite-design-map-3d.jpg" alt="Design map for the ferritic matrix combining shear-modulus mismatch, lattice mismatch and cohesive energy (blue: nitrides, red: carbides)." loading="lazy"><figcaption>Design map for the ferritic matrix combining shear-modulus mismatch, lattice mismatch and cohesive energy (blue: nitrides, red: carbides).</figcaption></figure><figure><img src="img/p/dft/06-topsis-ferrite.jpg" alt="TOPSIS ranking of candidate precipitates for ferritic steel from cohesive energy, formation energy, lattice and shear-modulus mismatch." loading="lazy"><figcaption>TOPSIS ranking of candidate precipitates for ferritic steel from cohesive energy, formation energy, lattice and shear-modulus mismatch.</figcaption></figure></div></div>
+          <div class="sheet-body">
           <ul class="tags"><li>Quantum ESPRESSO</li><li>PBEsol / PAW</li><li>Elastic constants</li><li>TOPSIS</li></ul>
           <ul>
             <li>Spin-polarised DFT on 20+ Mn-, Fe-, Cr-, Mo- and V-based carbide and nitride phases: lattice parameters, elastic constants, formation and cohesive energies, and lattice and shear-modulus mismatch with bcc and fcc Fe.</li>
@@ -115,20 +135,26 @@
           <div class="links">
             <a href="https://github.com/sunraj-patel/iisc-dft-intern" target="_blank" rel="noopener">Code ↗</a>
           </div>
-        </div></div>
-      </details>
-
-      <details class="row">
-        <summary>
-          <span class="when">Aug–Dec 2026</span>
-          <span>
-            <h3>GNN-guided screening of cubic binaries for high bulk modulus <span class="badge prep">In preparation</span></h3>
-            <span class="where">With Prof. Pikee Priya</span>
-            <span class="one">ML ranking found stiff candidates, but DFT showed the top ten are unstable, so ML ranking can't replace DFT stability checks.</span>
-          </span>
-          <span class="chev" aria-hidden="true">+</span>
-        </summary>
-        <div class="detail"><div class="body">
+        </div>
+        </template>
+      </article>
+      <article class="card" data-tags="materials ml">
+        <a class="card-link" href="#p-gnn" aria-label="Open GNN-guided screening of cubic binaries for high bulk modulus">
+          <div class="cover img"><img src="img/p/gnn/cover.jpg" alt="" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="card-meta"><span>Aug–Dec 2026</span><span class="badge prep">In preparation</span><span class="nfig">6 figures</span></div>
+            <h3>GNN-guided screening of cubic binaries for high bulk modulus</h3>
+            <p class="one">ML ranking found stiff candidates, but DFT showed the top ten are unstable, so ML ranking can't replace DFT stability checks.</p>
+          </div>
+        </a>
+        <template id="p-gnn">
+          <header class="sheet-head">
+            <div class="card-meta"><span>Aug–Dec 2026</span><span class="badge prep">In preparation</span></div>
+            <h2>GNN-guided screening of cubic binaries for high bulk modulus</h2>
+            <p class="where">With Prof. Pikee Priya</p>
+          </header>
+          <div class="carousel" data-n="6"><div class="track"><figure><img src="img/p/gnn/01-workflow.jpg" alt="Screening workflow: an ALIGNN-corrected lattice parameter, ALIGNN bulk modulus and MACE hull energy, then filtering, ranking and DFT checks." loading="lazy"><figcaption>Screening workflow: an ALIGNN-corrected lattice parameter, ALIGNN bulk modulus and MACE hull energy, then filtering, ranking and DFT checks.</figcaption></figure><figure><img src="img/p/gnn/02-bulk-modulus-parity.jpg" alt="ALIGNN bulk-modulus model against Materials Project Voigt-Reuss-Hill values on the held-out test split." loading="lazy"><figcaption>ALIGNN bulk-modulus model against Materials Project Voigt-Reuss-Hill values on the held-out test split.</figcaption></figure><figure><img src="img/p/gnn/03-lattice-benchmark.jpg" alt="Lattice-parameter error on a composition-disjoint test set; the ALIGNN correction gives the lowest error." loading="lazy"><figcaption>Lattice-parameter error on a composition-disjoint test set; the ALIGNN correction gives the lowest error.</figcaption></figure><figure><img src="img/p/gnn/04-candidates.jpg" alt="Highest predicted-B compositions per cubic prototype passing the MACE hull-energy gate; circles mark compounds checked with DFT." loading="lazy"><figcaption>Highest predicted-B compositions per cubic prototype passing the MACE hull-energy gate; circles mark compounds checked with DFT.</figcaption></figure><figure><img src="img/p/gnn/05-gnn-vs-dft.jpg" alt="GNN predictions versus spin-polarised DFT for 15 compounds; open circles violate at least one cubic Born criterion." loading="lazy"><figcaption>GNN predictions versus spin-polarised DFT for 15 compounds; open circles violate at least one cubic Born criterion.</figcaption></figure><figure><img src="img/p/gnn/06-elastic-stability.jpg" alt="Elastic-stability map from DFT elastic constants, coloured by DFT hull energy; several top-ranked compounds are Born-unstable." loading="lazy"><figcaption>Elastic-stability map from DFT elastic constants, coloured by DFT hull energy; several top-ranked compounds are Born-unstable.</figcaption></figure></div></div>
+          <div class="sheet-body">
           <ul class="tags"><li>ALIGNN</li><li>MACE</li><li>Quantum ESPRESSO</li><li>High-throughput screening</li></ul>
           <ul class="funnel" aria-label="Screening funnel">
             <li><b>4,976</b>configurations screened</li><li class="arrow">→</li>
@@ -143,20 +169,26 @@
           <div class="links">
             <a href="https://github.com/sunraj-patel/GNN-Guided-High-Throughput-Screening" target="_blank" rel="noopener">Code ↗</a>
           </div>
-        </div></div>
-      </details>
-
-      <details class="row">
-        <summary>
-          <span class="when">Jan–Apr 2026</span>
-          <span>
+        </div>
+        </template>
+      </article>
+      <article class="card" data-tags="materials ml llm">
+        <a class="card-link" href="#p-perovskite" aria-label="Open Leakage-aware ML for perovskite solar cells">
+          <div class="cover img"><img src="img/p/psc-ml/cover.jpg" alt="" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="card-meta"><span>Jan–Apr 2026</span><span class="nfig">8 figures</span></div>
             <h3>Leakage-aware ML for perovskite solar cells</h3>
-            <span class="where">Undergraduate project · IIT Kanpur · Prof. Shikhar Misra</span>
-            <span class="one">Random splits leak publication identity: grouping by paper drops test R² from 0.63 to 0.42.</span>
-          </span>
-          <span class="chev" aria-hidden="true">+</span>
-        </summary>
-        <div class="detail"><div class="body">
+            <p class="one">Random splits leak publication identity: grouping by paper drops test R² from 0.63 to 0.42.</p>
+          </div>
+        </a>
+        <template id="p-perovskite">
+          <header class="sheet-head">
+            <div class="card-meta"><span>Jan–Apr 2026</span></div>
+            <h2>Leakage-aware ML for perovskite solar cells</h2>
+            <p class="where">Undergraduate project · IIT Kanpur · Prof. Shikhar Misra</p>
+          </header>
+          <div class="carousel" data-n="8"><div class="track"><figure><img src="img/p/psc-ml/01-pipeline.jpg" alt="Workflow: Perovskite Database records plus material-property descriptors, LLM-mined candidate features, DOI-grouped splitting, CatBoost-XGBoost ensemble, SHAP." loading="lazy"><figcaption>Workflow: Perovskite Database records plus material-property descriptors, LLM-mined candidate features, DOI-grouped splitting, CatBoost-XGBoost ensemble, SHAP.</figcaption></figure><figure><img src="img/p/psc-ml/02-random-vs-doi-split.jpg" alt="Ensemble R² drops from 0.632 (random split) to 0.416 when whole publications are held out (DOI-grouped)." loading="lazy"><figcaption>Ensemble R² drops from 0.632 (random split) to 0.416 when whole publications are held out (DOI-grouped).</figcaption></figure><figure><img src="img/p/psc-ml/03-prediction-diagnostics.jpg" alt="Predictions on held-out publications compress toward the centre: high-PCE devices are underpredicted, low-PCE devices overpredicted." loading="lazy"><figcaption>Predictions on held-out publications compress toward the centre: high-PCE devices are underpredicted, low-PCE devices overpredicted.</figcaption></figure><figure><img src="img/p/psc-ml/04-shap-attribution.jpg" alt="SHAP attribution by feature group and top 15 predictors; process and material-property descriptors dominate." loading="lazy"><figcaption>SHAP attribution by feature group and top 15 predictors; process and material-property descriptors dominate.</figcaption></figure><figure><img src="img/p/psc-ml/05-llm-feature-ablation.jpg" alt="Feature-tier ablation: material properties improve R² on unseen publications; 36 LLM-derived flags add no reproducible gain." loading="lazy"><figcaption>Feature-tier ablation: material properties improve R² on unseen publications; 36 LLM-derived flags add no reproducible gain.</figcaption></figure><figure><img src="img/p/perovagents/01-agent-pipeline.jpg" alt="Pipeline: task analyzer, planner, schema gate, executor over 13 tools, verifier; missing evidence triggers re-planning." loading="lazy"><figcaption>Pipeline: task analyzer, planner, schema gate, executor over 13 tools, verifier; missing evidence triggers re-planning.</figcaption></figure><figure><img src="img/p/perovagents/02-gated-cells.jpg" alt="Refactored path: four domain cells, each an agent, tool and deterministic verification gate with up to three attempts." loading="lazy"><figcaption>Refactored path: four domain cells, each an agent, tool and deterministic verification gate with up to three attempts.</figcaption></figure><figure><img src="img/p/perovagents/03-benchmark-by-category.jpg" alt="105-question pilot benchmark of the rules-based planner: 76% of answers verified sufficient, 54% exact tool selection." loading="lazy"><figcaption>105-question pilot benchmark of the rules-based planner: 76% of answers verified sufficient, 54% exact tool selection.</figcaption></figure></div></div>
+          <div class="sheet-body">
           <ul class="tags"><li>CatBoost</li><li>XGBoost</li><li>SHAP</li><li>Local LLM extraction</li><li>Agents</li></ul>
           <figure class="mini" aria-label="Test R squared by split">
             <figcaption>Test R² for power conversion efficiency (5 repeats)</figcaption>
@@ -171,20 +203,26 @@
           <div class="links">
             <a href="https://github.com/sunraj-patel/ugp-psc" target="_blank" rel="noopener">Code ↗</a>
           </div>
-        </div></div>
-      </details>
-
-      <details class="row">
-        <summary>
-          <span class="when">2026</span>
-          <span>
-            <h3>Diffusion-based generative screening of ABX<sub>3</sub> perovskites <span class="badge pre">Preprint</span></h3>
-            <span class="where">With Prof. Krishanu Biswas</span>
-            <span class="one">Generating perovskite compositions for a target bandgap, and testing how this holds under chemical distribution shift.</span>
-          </span>
-          <span class="chev" aria-hidden="true">+</span>
-        </summary>
-        <div class="detail"><div class="body">
+        </div>
+        </template>
+      </article>
+      <article class="card" data-tags="materials ml">
+        <a class="card-link" href="#p-diffusion" aria-label="Open Diffusion-based generative screening of ABX3 perovskites">
+          <div class="cover stat" aria-hidden="true"><b>ABX₃</b><span>bandgap-targeted generation under distribution shift</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span>2026</span><span class="badge pre">Preprint</span></div>
+            <h3>Diffusion-based generative screening of ABX<sub>3</sub> perovskites</h3>
+            <p class="one">Generating perovskite compositions for a target bandgap, and testing how this holds under chemical distribution shift.</p>
+          </div>
+        </a>
+        <template id="p-diffusion">
+          <header class="sheet-head">
+            <div class="card-meta"><span>2026</span><span class="badge pre">Preprint</span></div>
+            <h2>Diffusion-based generative screening of ABX<sub>3</sub> perovskites</h2>
+            <p class="where">With Prof. Krishanu Biswas</p>
+          </header>
+          
+          <div class="sheet-body">
           <ul class="tags"><li>Diffusion models</li><li>Conditional generation</li><li>Distribution shift</li></ul>
           <ul>
             <li>Preprint: <i>Diffusion-Based Generative Screening of ABX<sub>3</sub> Perovskite Compositions for Bandgap-Targeted Materials Discovery</i>.</li>
@@ -193,27 +231,33 @@
           <div class="links">
             <a href="https://arxiv.org/abs/2611.00766" target="_blank" rel="noopener">arXiv:2611.00766 ↗</a>
           </div>
-        </div></div>
-      </details>
-
-      <details class="row">
-        <summary>
-          <span class="when">2026</span>
-          <span>
-            <h3>Publication-aware prediction of battery material properties <span class="badge sub">Submitted</span></h3>
-            <span class="where">Solo author · submitted to Journal of Energy Storage</span>
-            <span class="one">Predicting battery material properties from literature-extracted data, with publication-aware evaluation.</span>
-          </span>
-          <span class="chev" aria-hidden="true">+</span>
-        </summary>
-        <div class="detail"><div class="body">
+        </div>
+        </template>
+      </article>
+      <article class="card" data-tags="materials ml">
+        <a class="card-link" href="#p-battery" aria-label="Open Publication-aware prediction of battery material properties">
+          <div class="cover stat" aria-hidden="true"><b>Solo</b><span>author, submitted to Journal of Energy Storage</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span>2026</span><span class="badge sub">Submitted</span></div>
+            <h3>Publication-aware prediction of battery material properties</h3>
+            <p class="one">Predicting battery material properties from literature-extracted data, with publication-aware evaluation.</p>
+          </div>
+        </a>
+        <template id="p-battery">
+          <header class="sheet-head">
+            <div class="card-meta"><span>2026</span><span class="badge sub">Submitted</span></div>
+            <h2>Publication-aware prediction of battery material properties</h2>
+            <p class="where">Solo author · submitted to Journal of Energy Storage</p>
+          </header>
+          
+          <div class="sheet-body">
           <ul class="tags"><li>Materials informatics</li><li>Literature extraction</li><li>Grouped evaluation</li></ul>
           <ul>
             <li>Carries the leakage lesson from the perovskite work to battery materials: models are judged on publications they haven't seen.</li>
           </ul>
-        </div></div>
-      </details>
-
+        </div>
+        </template>
+      </article>
     </div>
   </div>
 </section>
@@ -223,21 +267,27 @@
   <div class="wrap">
     <p class="eyebrow">Engineering</p>
     <h2>Systems and software</h2>
-    <p class="section-lede">Open source, systems and applied ML. Select a project for details.</p>
+    <p class="section-lede">Open source, systems and applied ML. Open a project for details.</p>
 
-    <div class="rows">
-
-      <details class="row">
-        <summary>
-          <span class="when">Dec 2026</span>
-          <span>
+    <div class="filters" role="group" aria-label="Filter projects"><button class="chip on" data-f="all">All</button><button class="chip" data-f="materials">Materials</button><button class="chip" data-f="ml">ML</button><button class="chip" data-f="systems">Systems</button><button class="chip" data-f="llm">LLMs and agents</button></div>
+    <div class="grid">
+      <article class="card" data-tags="systems ml">
+        <a class="card-link" href="#p-engine" aria-label="Open LLM inference engine on Apple Silicon">
+          <div class="cover img"><img src="img/p/engine/cover.jpg" alt="" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <div class="card-meta"><span>Dec 2026</span><span class="nfig">6 figures</span></div>
             <h3>LLM inference engine on Apple Silicon</h3>
-            <span class="where">MLX · C++ (NEON) · FastAPI · AI-assisted build with Claude Code, designed and directed by me</span>
-            <span class="one">Paged KV cache with prefix sharing, continuous batching and int8/int4 quantization for Qwen2.5-0.5B, served through an OpenAI-compatible API.</span>
-          </span>
-          <span class="chev" aria-hidden="true">+</span>
-        </summary>
-        <div class="detail"><div class="body">
+            <p class="one">Paged KV cache with prefix sharing, continuous batching and int8/int4 quantization for Qwen2.5-0.5B, served through an OpenAI-compatible API.</p>
+          </div>
+        </a>
+        <template id="p-engine">
+          <header class="sheet-head">
+            <div class="card-meta"><span>Dec 2026</span></div>
+            <h2>LLM inference engine on Apple Silicon</h2>
+            <p class="where">MLX · C++ (NEON) · FastAPI · AI-assisted build with Claude Code, designed and directed by me</p>
+          </header>
+          <div class="carousel" data-n="6"><div class="track"><figure><img src="img/p/engine/07-kv-cache.jpg" alt="Paged KV cache serving concurrent requests; three blocks of a shared prompt are reused by all of them." loading="lazy"><figcaption>Paged KV cache serving concurrent requests; three blocks of a shared prompt are reused by all of them.</figcaption></figure><figure><img src="img/p/engine/09-scheduler-vs-static.jpg" alt="Continuous batching on a live run, beside a simulated static scheduler for the same arrivals." loading="lazy"><figcaption>Continuous batching on a live run, beside a simulated static scheduler for the same arrivals.</figcaption></figure><figure><img src="img/p/engine/04-attention.jpg" alt="A head in layer 9 completing a repeated phrase, with all 336 heads alongside." loading="lazy"><figcaption>A head in layer 9 completing a repeated phrase, with all 336 heads alongside.</figcaption></figure><figure><img src="img/p/engine/05-logit-lens.jpg" alt="Logit lens: the answer &quot;Paris&quot; emerges only in the last layers." loading="lazy"><figcaption>Logit lens: the answer &quot;Paris&quot; emerges only in the last layers.</figcaption></figure><figure><img src="img/p/engine/11-benchmarks.jpg" alt="Measured against mlx_lm and llama.cpp on the same machine (decode phase only)." loading="lazy"><figcaption>Measured against mlx_lm and llama.cpp on the same machine (decode phase only).</figcaption></figure><figure><img src="img/p/engine/02-chat.jpg" alt="Streaming chat with per-token uncertainty and alternatives." loading="lazy"><figcaption>Streaming chat with per-token uncertainty and alternatives.</figcaption></figure></div></div>
+          <div class="sheet-body">
           <ul class="tags"><li>Paged attention</li><li>Continuous batching</li><li>Quantization</li><li>MLX</li><li>NEON</li></ul>
           <figure class="mini" aria-label="4-bit decode throughput, one request">
             <figcaption>4-bit decode, one request, tokens/s (M3 Pro, decode phase only)</figcaption>
@@ -258,26 +308,26 @@
             <li><b>Performance.</b> Profiling raised bf16 single-request decode from about 44 to 98 tok/s. At 4-bit the engine beats llama.cpp, but mlx_lm stays faster at every batch size, and at 8-bit, one request, llama.cpp is faster (179 vs 145). The quantization formats differ, so the comparison is close but not identical.</li>
             <li><b>Serving and tools.</b> OpenAI-compatible server with streaming and logprobs, websocket telemetry, a 10-page web UI showing attention heads, the logit lens, block allocation and scheduling, and 38 tests.</li>
           </ul>
-          <div class="gallery">
-            <figure><a href="img/engine/07-kv-cache.jpg" target="_blank" rel="noopener"><img src="img/engine/07-kv-cache.jpg" alt="Paged KV cache panel" loading="lazy"></a><figcaption>Paged KV cache serving concurrent requests; three blocks of a shared prompt are reused by all of them.</figcaption></figure>
-            <figure><a href="img/engine/09-scheduler-vs-static.jpg" target="_blank" rel="noopener"><img src="img/engine/09-scheduler-vs-static.jpg" alt="Scheduler compared with static batching" loading="lazy"></a><figcaption>Continuous batching on a live run, beside a simulated static scheduler for the same arrivals.</figcaption></figure>
-            <figure><a href="img/engine/04-attention.jpg" target="_blank" rel="noopener"><img src="img/engine/04-attention.jpg" alt="Attention heads panel" loading="lazy"></a><figcaption>A head in layer 9 completing a repeated phrase, with all 336 heads alongside.</figcaption></figure>
-            <figure><a href="img/engine/11-benchmarks.jpg" target="_blank" rel="noopener"><img src="img/engine/11-benchmarks.jpg" alt="Benchmarks panel" loading="lazy"></a><figcaption>Measured against mlx_lm and llama.cpp on the same machine.</figcaption></figure>
+        </div>
+        </template>
+      </article>
+      <article class="card" data-tags="systems ml">
+        <a class="card-link" href="#p-pytorch" aria-label="Open PyTorch contributions: MPS, Inductor and AOTAutograd">
+          <div class="cover stat" aria-hidden="true"><b>3</b><span>PyTorch PRs: MPS, Inductor, AOTAutograd</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span>Dec 2026</span><span class="badge open">3 PRs</span></div>
+            <h3>PyTorch contributions: MPS, Inductor and AOTAutograd</h3>
+            <p class="one">Three fixes for silently wrong gradients and codegen bugs, each with regression tests.</p>
           </div>
-        </div></div>
-      </details>
-
-      <details class="row">
-        <summary>
-          <span class="when">Dec 2026</span>
-          <span>
-            <h3>PyTorch contributions: MPS, Inductor and AOTAutograd <span class="badge open">3 PRs</span></h3>
-            <span class="where">Open source · Metal, C++, Python</span>
-            <span class="one">Three fixes for silently wrong gradients and codegen bugs, each with regression tests.</span>
-          </span>
-          <span class="chev" aria-hidden="true">+</span>
-        </summary>
-        <div class="detail"><div class="body">
+        </a>
+        <template id="p-pytorch">
+          <header class="sheet-head">
+            <div class="card-meta"><span>Dec 2026</span><span class="badge open">3 PRs</span></div>
+            <h2>PyTorch contributions: MPS, Inductor and AOTAutograd</h2>
+            <p class="where">Open source · Metal, C++, Python</p>
+          </header>
+          
+          <div class="sheet-body">
           <ul class="tags"><li>Metal (MSL)</li><li>torch.compile</li><li>Autograd</li><li>Testing</li></ul>
           <ul>
             <li><b>MPS embedding_bag: honor scale_grad_by_freq</b> (fixes #190061). I wrote Metal kernels for per-row frequency counting and sum/mean backward, checked them against hand-computed references, then used CPU as the test oracle across 3 float and 2 index dtypes, sum/mean and <code>padding_idx</code>.</li>
@@ -289,20 +339,26 @@
             <a href="https://github.com/pytorch/pytorch/pull/209189" target="_blank" rel="noopener">PR #209189 ↗</a>
             <a href="https://github.com/pytorch/pytorch/pull/209217" target="_blank" rel="noopener">PR #209217 ↗</a>
           </div>
-        </div></div>
-      </details>
-
-      <details class="row">
-        <summary>
-          <span class="when">2025–2026</span>
-          <span>
+        </div>
+        </template>
+      </article>
+      <article class="card" data-tags="systems">
+        <a class="card-link" href="#p-itch" aria-label="Open Low-latency Nasdaq ITCH feed handler and order book">
+          <div class="cover stat" aria-hidden="true"><b>165M</b><span>ITCH messages per second, zero-copy parsing</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span>2025–2026</span></div>
             <h3>Low-latency Nasdaq ITCH feed handler and order book</h3>
-            <span class="where">C++20 · CMake · GoogleTest</span>
-            <span class="one">Zero-copy parser at ~165–170M messages/s; full-day book of 268.7M messages with zero invariant violations, replayed 2.6× faster.</span>
-          </span>
-          <span class="chev" aria-hidden="true">+</span>
-        </summary>
-        <div class="detail"><div class="body">
+            <p class="one">Zero-copy parser at ~165–170M messages/s; full-day book of 268.7M messages with zero invariant violations, replayed 2.6× faster.</p>
+          </div>
+        </a>
+        <template id="p-itch">
+          <header class="sheet-head">
+            <div class="card-meta"><span>2025–2026</span></div>
+            <h2>Low-latency Nasdaq ITCH feed handler and order book</h2>
+            <p class="where">C++20 · CMake · GoogleTest</p>
+          </header>
+          
+          <div class="sheet-body">
           <ul class="tags"><li>Low latency</li><li>Lock-free</li><li>mmap</li><li>ASan/UBSan</li></ul>
           <figure class="mini" aria-label="Full-day replay time">
             <figcaption>Full-day replay time, seconds (lower is better)</figcaption>
@@ -315,66 +371,84 @@
             <li>Lock-free SPSC queue (2B items, zero errors); showed that all-relaxed memory ordering corrupts payloads on arm64. Pipeline 31.0 s vs 42.4 s.</li>
             <li>Deterministic backtester with queue-position fills and latency, running an Avellaneda–Stoikov strategy; 81 tests, clean under ASan/UBSan.</li>
           </ul>
-        </div></div>
-      </details>
-
-      <details class="row">
-        <summary>
-          <span class="when">Sep–Nov 2026</span>
-          <span>
+        </div>
+        </template>
+      </article>
+      <article class="card" data-tags="ml llm">
+        <a class="card-link" href="#p-legal" aria-label="Open Legal language models: pretraining to retrieval">
+          <div class="cover stat" aria-hidden="true"><b>68.6M</b><span>parameter student matched its 184M teacher</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span>Sep–Nov 2026</span></div>
             <h3>Legal language models: pretraining to retrieval</h3>
-            <span class="where">CS781 capstone · IIT Kanpur</span>
-            <span class="one">Pretrained four legal LMs from scratch and found a 68.6M-parameter student that matched its 184M teacher.</span>
-          </span>
-          <span class="chev" aria-hidden="true">+</span>
-        </summary>
-        <div class="detail"><div class="body">
+            <p class="one">Pretrained four legal LMs from scratch and found a 68.6M-parameter student that matched its 184M teacher.</p>
+          </div>
+        </a>
+        <template id="p-legal">
+          <header class="sheet-head">
+            <div class="card-meta"><span>Sep–Nov 2026</span></div>
+            <h2>Legal language models: pretraining to retrieval</h2>
+            <p class="where">CS781 capstone · IIT Kanpur</p>
+          </header>
+          
+          <div class="sheet-body">
           <ul class="tags"><li>Pretraining</li><li>LoRA / adapters</li><li>Distillation</li><li>Learning to rank</li></ul>
           <ul>
             <li>Four models of 110–184M parameters trained on 3B tokens; compared full, LoRA, BitFit, adapter and distillation fine-tuning on 5 tasks.</li>
             <li>MBR decoding lifted BERTScore to 0.829 (rank 13).</li>
             <li>A 57-feature XGBoost ranker for prior-case retrieval reached micro-F1@7 of 0.483 (rank 13).</li>
           </ul>
-        </div></div>
-      </details>
-
-      <details class="row">
-        <summary>
-          <span class="when">Dec 2025</span>
-          <span>
+        </div>
+        </template>
+      </article>
+      <article class="card" data-tags="llm">
+        <a class="card-link" href="#p-observe" aria-label="Open Agentic causal RAG for call analytics">
+          <div class="cover stat" aria-hidden="true"><b>2</b><span>agents answering causal questions over calls</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span>Dec 2025</span></div>
             <h3>Agentic causal RAG for call analytics</h3>
-            <span class="where">Inter IIT Tech Meet 14.0 · Observe.AI problem statement</span>
-            <span class="one">Two-agent system that answers causal questions over call transcripts.</span>
-          </span>
-          <span class="chev" aria-hidden="true">+</span>
-        </summary>
-        <div class="detail"><div class="body">
+            <p class="one">Two-agent system that answers causal questions over call transcripts.</p>
+          </div>
+        </a>
+        <template id="p-observe">
+          <header class="sheet-head">
+            <div class="card-meta"><span>Dec 2025</span></div>
+            <h2>Agentic causal RAG for call analytics</h2>
+            <p class="where">Inter IIT Tech Meet 14.0 · Observe.AI problem statement</p>
+          </header>
+          
+          <div class="sheet-body">
           <ul class="tags"><li>LangGraph</li><li>MCP</li><li>Pinecone</li><li>Neo4j</li></ul>
           <ul>
             <li>Dual-agent LangGraph system with tool calling (GPT-4o-mini, Gemini) and custom MCP servers.</li>
             <li>Hybrid retrieval over Pinecone, Neo4j graph traversal and SQL re-ranking, with Mem0 for memory.</li>
           </ul>
-        </div></div>
-      </details>
-
-      <details class="row">
-        <summary>
-          <span class="when">Dec 2024</span>
-          <span>
+        </div>
+        </template>
+      </article>
+      <article class="card" data-tags="ml">
+        <a class="card-link" href="#p-dream11" aria-label="Open Dream11 team recommendation system">
+          <div class="cover stat" aria-hidden="true"><b>100+</b><span>features in an ensemble XI picker</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span>Dec 2024</span></div>
             <h3>Dream11 team recommendation system</h3>
-            <span class="where">Inter IIT Tech Meet 13.0</span>
-            <span class="one">Ensemble model that picks the optimal playing XI, shipped as a full-stack app.</span>
-          </span>
-          <span class="chev" aria-hidden="true">+</span>
-        </summary>
-        <div class="detail"><div class="body">
+            <p class="one">Ensemble model that picks the optimal playing XI, shipped as a full-stack app.</p>
+          </div>
+        </a>
+        <template id="p-dream11">
+          <header class="sheet-head">
+            <div class="card-meta"><span>Dec 2024</span></div>
+            <h2>Dream11 team recommendation system</h2>
+            <p class="where">Inter IIT Tech Meet 13.0</p>
+          </header>
+          
+          <div class="sheet-body">
           <ul class="tags"><li>Ensembles</li><li>SHAP</li><li>React</li><li>Docker</li></ul>
           <ul>
             <li>Ensemble pipeline with 100+ features, RFE and SHAP; full-stack React app, Dockerised.</li>
           </ul>
-        </div></div>
-      </details>
-
+        </div>
+        </template>
+      </article>
     </div>
   </div>
 </section>
@@ -390,14 +464,14 @@
       <h3>Published</h3>
       <ul class="pubs">
         <li><span class="t"><a href="https://doi.org/10.1088/1402-4896/aeb580" target="_blank" rel="noopener">Physics-informed Neural Networks for Stress Analysis in In-plane Crack Problems</a></span>
-          <span class="a"><span class="me">Sunraj Patel</span>, M. Yadav, K. Biswas.</span> <i>Physica Scripta</i> 101, 436001 (2026).</li>
+          <span class="a"><span class="me">Sunraj Patel</span>, M. Yadav, K. Biswas.</span> <i>Physica Scripta</i> 101, 436001 (2026). <button class="cite" data-cite="S. Patel, M. Yadav and K. Biswas, &quot;Physics-informed neural networks for stress analysis in in-plane crack problems,&quot; Physica Scripta 101, 436001 (2026). https://doi.org/10.1088/1402-4896/aeb580">Copy citation</button></li>
       </ul>
     </div>
     <div class="pubgroup">
       <h3>Preprint</h3>
       <ul class="pubs">
         <li><span class="t"><a href="https://arxiv.org/abs/2611.00766" target="_blank" rel="noopener">Diffusion-Based Generative Screening of ABX<sub>3</sub> Perovskite Compositions for Bandgap-Targeted Materials Discovery</a></span>
-          <span class="a"><span class="me">Sunraj Patel</span>, K. Biswas.</span> arXiv:2611.00766 (2026).</li>
+          <span class="a"><span class="me">Sunraj Patel</span>, K. Biswas.</span> arXiv:2611.00766 (2026). <button class="cite" data-cite="S. Patel and K. Biswas, &quot;Diffusion-based generative screening of ABX3 perovskite compositions for bandgap-targeted materials discovery,&quot; arXiv:2611.00766 (2026).">Copy citation</button></li>
       </ul>
     </div>
     <div class="pubgroup">
@@ -535,6 +609,12 @@
 
 </main>
 
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-bar"><span class="sheet-hint">Esc to close · ← → for figures</span><div class="sheet-actions"><button class="icon-btn" data-act="share" title="Copy link to this project">Copy link</button><button class="icon-btn close" data-act="close" aria-label="Close">✕</button></div></div>
+  <div class="sheet-inner" id="sheet-inner" tabindex="-1" autofocus></div>
+</dialog>
+<dialog class="zoom" id="zoom"><img alt=""><p></p><button class="icon-btn close" aria-label="Close zoom">✕</button></dialog>
+
 <footer>
   <div class="wrap">
     <span>Sunraj Patel · Kanpur, India · <span id="year">2026</span></span>
@@ -542,6 +622,7 @@
   </div>
 </footer>
 
+<script src="app.js" defer></script>
 <script>
   // header shadow, active nav link, mobile menu
   const header = document.querySelector('.site-header');
