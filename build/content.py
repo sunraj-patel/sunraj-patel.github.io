@@ -30,7 +30,7 @@ HERO = {
     'ml': ('Machine learning evaluated on data it hasn\'t seen.',
            'I build ML systems end to end and evaluate them the way they will be used: grouped splits, held-out publications and strong baselines.'),
     'systems': ('Performance engineering for ML and market data.',
-                'I work close to the hardware: three PyTorch PRs across MPS, Inductor and AOTAutograd, an LLM inference engine for Apple Silicon, and a C++20 order book for Nasdaq ITCH data.'),
+                'I work close to the hardware: three PyTorch PRs across AOTAutograd, MPS and Inductor (one merged), an LLM inference engine for Apple Silicon, and a C++20 order book for Nasdaq ITCH data.'),
 }
 
 EVIDENCE = [
@@ -49,8 +49,8 @@ EVIDENCE = [
     dict(lens='systems', href='work/itch.html', big='165M', small='messages/s',
          text='Zero-copy Nasdaq ITCH 5.0 parsing over mmap, with the file cached. The full-day book replays 2.6× faster than the first version.',
          src='ITCH feed handler and order book'),
-    dict(lens='systems ml', href='work/pytorch.html', big='3', small='PyTorch PRs',
-         text='Fixes for silently wrong gradients and codegen bugs in MPS, AOTAutograd and Inductor, each with regression tests.',
+    dict(lens='systems ml', href='work/pytorch.html', big='Merged', small='into PyTorch',
+         text='An AOTAutograd fix for silently wrong gradients landed in PyTorch. Two more PRs, for MPS and Inductor, are in review.',
          src='PyTorch contributions'),
 ]
 
@@ -88,23 +88,23 @@ PROJECTS = {
     figs=[('engine', f, c) for f, c in ENGINE_CAPS],
     links=[]),
  'pytorch': dict(
-    title='PyTorch contributions: MPS, Inductor and AOTAutograd', short='PyTorch contributions',
-    when='Dec 2026', status=('oss', '3 PRs'), where='Open source',
-    role='Root cause, fix and tests for each issue', stack='Metal (MSL), C++, Python, torch.compile',
-    dek='Three fixes for bugs that produce wrong answers without an error: gradients that come out silently wrong, and generated code that fails valid bounds checks.',
-    blurb='Three fixes for silently wrong gradients and codegen bugs, each with regression tests.',
-    kpi='<b>3 PRs</b> across MPS, Inductor and AOTAutograd',
-    stat=('3', 'PRs in pytorch/pytorch'),
-    kpis=[('100.0', 'the correct gradient in the AOTAutograd repro, which compiled code returned as 1.0'),
-          ('112', 'Inductor-MPS tests passing after the precedence fix'),
-          ('3 + 2', 'float and index dtypes covered in the MPS embedding_bag tests')],
+    title='PyTorch contributions: AOTAutograd, MPS and Inductor', short='PyTorch contributions',
+    when='Dec 2026', status=('pub', '1 merged, 2 open'), where='Open source',
+    role='Root cause, fix and tests for each issue', stack='Python, C++, Metal (MSL), torch.compile',
+    dek='Three fixes for bugs that produce wrong answers without an error: gradients that come out silently wrong, and generated code that fails valid bounds checks. The AOTAutograd fix is merged.',
+    blurb='Three fixes for silently wrong gradients and codegen bugs, each with regression tests. One is merged.',
+    kpi='<b>1 merged</b> and 2 open PRs across AOTAutograd, MPS and Inductor',
+    stat=('3', 'PRs in pytorch/pytorch, 1 merged'),
+    kpis=[('Merged', 'the AOTAutograd fix, now in PyTorch (#209217)'),
+          ('2 vs 1', 'eager and compiled gradient per element in the issue\'s repro, before the fix'),
+          ('112', 'Inductor-MPS tests passing after the precedence fix')],
     sections=[
-      ('MPS embedding_bag: honour scale_grad_by_freq', '<p>Fixes #190061. I wrote Metal kernels for per-row frequency counting and the sum and mean backward passes, checked them against hand-computed references, then used CPU as the test oracle across three float and two index dtypes, both modes and <code>padding_idx</code>.</p>'),
-      ('AOTAutograd: custom backward for views of the output', '<p>Fixes #200572. When a compiled graph returned a view of a custom <code>autograd.Function</code>\'s output, the custom backward was skipped and the gradient was wrong: 1.0 instead of 100.0 in the issue\'s repro. The fix classifies these outputs correctly for Python and C++ Functions, and new tests match eager mode under aot_eager and inductor.</p>'),
-      ('Inductor: MetalExprPrinter precedence', '<p>Fixes #201441. I traced why valid bounds checks failed under dynamic shapes to operator precedence in the printer\'s <code>_print_Where</code>, then added the fix and a regression test. The Inductor-MPS suite passes.</p>'),
+      ('AOTAutograd: custom backward for views of the output (merged)', '<p>Fixes #200572. When a compiled graph returned a view of a custom <code>autograd.Function</code>\'s output that aliased an input, AOTAutograd treated it as a plain alias and regenerated it without the custom backward, so the gradient was wrong: 1 per element instead of eager\'s 2 in the issue\'s repro. The fix classifies these outputs correctly for Python and C++ Functions, and new tests match eager mode under aot_eager and inductor. It was merged into PyTorch in December 2026.</p>'),
+      ('MPS embedding_bag: honour scale_grad_by_freq (open)', '<p>Fixes #190061. I wrote Metal kernels for per-row frequency counting and the sum and mean backward passes, checked them against hand-computed references, then used CPU as the test oracle across three float and two index dtypes, both modes and <code>padding_idx</code>.</p>'),
+      ('Inductor: MetalExprPrinter precedence (open)', '<p>Fixes #201441. I traced why valid bounds checks failed under dynamic shapes to operator precedence in the printer\'s <code>_print_Where</code>, then added the fix and a regression test. The Inductor-MPS suite passes.</p>'),
     ],
     figs=[],
-    links=[('PR #209189', 'https://github.com/pytorch/pytorch/pull/209189'), ('PR #209214', 'https://github.com/pytorch/pytorch/pull/209214'), ('PR #209217', 'https://github.com/pytorch/pytorch/pull/209217')]),
+    links=[('PR #209217 (merged)', 'https://github.com/pytorch/pytorch/pull/209217'), ('Merged commit', 'https://github.com/pytorch/pytorch/commit/4663760e67e6edf7317eaae0a6dbd10bb68f2e0f'), ('PR #209214', 'https://github.com/pytorch/pytorch/pull/209214'), ('PR #209189', 'https://github.com/pytorch/pytorch/pull/209189')]),
  'itch': dict(
     title='Low-latency Nasdaq ITCH feed handler and order book', short='ITCH feed handler',
     when='2025–2026', status=None, where='Personal project', role='Sole developer', stack='C++20, CMake, GoogleTest, ASan/UBSan',
