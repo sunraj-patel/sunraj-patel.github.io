@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNN-guided screening of cubic binaries for high bulk modulus · Sunraj Patel</title>
+<meta name="description" content="A machine-learning screen found stiff candidates. DFT then showed that the top of the ranking is thermodynamically unstable, which is the point of checking.">
+<meta name="theme-color" content="#f5f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f161d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="GNN-guided screening of cubic binaries for high bulk modulus · Sunraj Patel">
+<meta property="og:description" content="A machine-learning screen found stiff candidates. DFT then showed that the top of the ranking is thermodynamically unstable, which is the point of checking.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sunraj-patel.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315212b'/%3E%3Cpath d='M12 46 C 24 44, 30 20, 52 16' fill='none' stroke='%238ea3ff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='42' r='4' fill='%23f5f6f3'/%3E%3Ccircle cx='28' cy='32' r='4' fill='%23f5f6f3'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Sunraj Patel</a>
+    <nav class="links" aria-label="Sections">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#thread">Research</a>
+      <a href="../index.html#papers">Publications</a>
+      <a href="../index.html#about">Background</a>
+      <a href="../index.html#resumes">Resumes</a>
+    </nav>
+    <div class="tools">
+      <button class="kbtn" data-palette aria-label="Search the site"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="kl">Search</span><kbd>⌘K</kbd></button>
+      <button class="kbtn theme" aria-label="Switch light or dark mode"><svg class="sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="case-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">Projects</a> <span aria-hidden="true">/</span> GNN-guided screening</p>
+  <div class="w-meta"><span class="status prep">In preparation</span></div>
+  <h1>GNN-guided screening of cubic binaries for high bulk modulus</h1>
+  <p class="dek">A machine-learning screen found stiff candidates. DFT then showed that the top of the ranking is thermodynamically unstable, which is the point of checking.</p>
+  <dl class="facts"><div><dt>When</dt><dd>Aug–Dec 2026</dd></div><div><dt>With</dt><dd>With Prof. Pikee Priya</dd></div><div><dt>My role</dt><dd>First author</dd></div><div><dt>Tools</dt><dd>ALIGNN, MACE, Quantum ESPRESSO</dd></div></dl>
+  <div class="kpis"><div><b class="num">4,976</b><span>binary configurations screened across four cubic prototypes</span></div><div><b class="num">14 of 15</b><span>predicted bulk moduli within 10% of DFT</span></div><div><b class="num">0.06–0.60</b><span>eV/atom above the DFT hull for the ten highest-ranked compounds</span></div></div>
+</div></header>
+<div class="wrap">
+  <div class="story">
+    <div class="prose"><h2>Approach</h2><p>An ALIGNN model corrects a lattice-parameter guess, a second ALIGNN model predicts bulk modulus, and MACE estimates hull energy as a stability gate. The highest-ranked compositions then go to spin-polarised DFT for elastic constants and convex hulls.</p><h2>Result</h2><p>Bulk modulus held up: 14 of 15 DFT-checked candidates fall within 10%. Stability did not. The ten highest-ranked compounds lie 0.06–0.60 eV/atom above the DFT hull, and several violate the Born elastic-stability criteria.</p><div class="caveat"><b>Implication.</b> ML ranking narrows the search well, but it cannot replace DFT stability checks at the top of the list.</div><h2>Manuscript</h2><p><i>GNN-Guided High-Throughput Screening of Cubic Binary Compounds for High Bulk Modulus</i>, in preparation.</p><div class="case-links"><a class="btn line" href="https://github.com/sunraj-patel/GNN-Guided-High-Throughput-Screening" target="_blank" rel="noopener">Code</a></div></div>
+    <div class="pin"><div class="plates"><figure class="chart" data-chart="funnel"><div class="ch-top"><h4>From 4,976 candidates to a DFT check</h4></div><div class="funnel"><div class="fstep "><div class="fb" data-w="100.0"><b>4,976</b><span>configurations screened</span></div></div><div class="fstep "><div class="fb" data-w="64.7"><b>245</b><span>passed the MACE stability gate</span></div></div><div class="fstep "><div class="fb" data-w="32.6"><b>15</b><span>checked with DFT</span></div></div><div class="fstep "><div class="fb" data-w="31.8"><b>14</b><span>bulk modulus within 10% of DFT</span></div></div><div class="fstep bad"><div class="fb" data-w="0.0"><b>0</b><span>of the top ten on the DFT hull</span></div></div></div><figcaption>Bar lengths on a log scale.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/gnn/01-workflow.jpg" aria-label="Enlarge figure 1"><img src="../img/p/gnn/01-workflow.jpg" alt="Screening workflow: an ALIGNN-corrected lattice parameter, ALIGNN bulk modulus and MACE hull energy, then filtering, ranking and DFT checks." loading="eager"></button><figcaption><b>Fig. 1.</b> Screening workflow: an ALIGNN-corrected lattice parameter, ALIGNN bulk modulus and MACE hull energy, then filtering, ranking and DFT checks.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/gnn/02-bulk-modulus-parity.jpg" aria-label="Enlarge figure 2"><img src="../img/p/gnn/02-bulk-modulus-parity.jpg" alt="ALIGNN bulk-modulus model against Materials Project Voigt-Reuss-Hill values on the held-out test split." loading="lazy"></button><figcaption><b>Fig. 2.</b> ALIGNN bulk-modulus model against Materials Project Voigt-Reuss-Hill values on the held-out test split.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/gnn/03-lattice-benchmark.jpg" aria-label="Enlarge figure 3"><img src="../img/p/gnn/03-lattice-benchmark.jpg" alt="Lattice-parameter error on a composition-disjoint test set; the ALIGNN correction gives the lowest error." loading="lazy"></button><figcaption><b>Fig. 3.</b> Lattice-parameter error on a composition-disjoint test set; the ALIGNN correction gives the lowest error.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/gnn/04-candidates.jpg" aria-label="Enlarge figure 4"><img src="../img/p/gnn/04-candidates.jpg" alt="Highest predicted-B compositions per cubic prototype passing the MACE hull-energy gate; circles mark compounds checked with DFT." loading="lazy"></button><figcaption><b>Fig. 4.</b> Highest predicted-B compositions per cubic prototype passing the MACE hull-energy gate; circles mark compounds checked with DFT.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/gnn/05-gnn-vs-dft.jpg" aria-label="Enlarge figure 5"><img src="../img/p/gnn/05-gnn-vs-dft.jpg" alt="GNN predictions versus spin-polarised DFT for 15 compounds; open circles violate at least one cubic Born criterion." loading="lazy"></button><figcaption><b>Fig. 5.</b> GNN predictions versus spin-polarised DFT for 15 compounds; open circles violate at least one cubic Born criterion.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/gnn/06-elastic-stability.jpg" aria-label="Enlarge figure 6"><img src="../img/p/gnn/06-elastic-stability.jpg" alt="Elastic-stability map from DFT elastic constants, coloured by DFT hull energy; several top-ranked compounds are Born-unstable." loading="lazy"></button><figcaption><b>Fig. 6.</b> Elastic-stability map from DFT elastic constants, coloured by DFT hull energy; several top-ranked compounds are Born-unstable.</figcaption></figure></div></div>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="pinn.html"><small>Previous</small><span>PINNs for crack-tip stresses</span></a><a href="dft.html"><small>Next</small><span>DFT design maps for steel precipitates</span></a></nav>
+</div>
+</article></main>
+<footer><div class="wrap"><span>© 2026 Sunraj Patel. Last updated December 2026.</span><span><a href="https://github.com/sunraj-patel">GitHub</a> · <a href="https://www.linkedin.com/in/sunraj-patel-b55a80196/">LinkedIn</a> · <a href="mailto:sunrajp23@iitk.ac.in">Email</a></span></div></footer>
+<dialog class="palette" id="palette" aria-label="Search the site"><input type="search" placeholder="Jump to a project, section or resume" aria-label="Search"><ul></ul></dialog>
+<dialog class="zoom" id="zoom" aria-label="Figure"><img alt=""><p></p></dialog>
+<script>window.PALETTE=[{"t": "Home", "s": "Page", "h": "../index.html"}, {"t": "Selected work", "s": "Section", "h": "../index.html#work"}, {"t": "Research thread", "s": "Section", "h": "../index.html#thread"}, {"t": "Papers", "s": "Section", "h": "../index.html#papers"}, {"t": "Experience and education", "s": "Section", "h": "../index.html#about"}, {"t": "Contact", "s": "Section", "h": "../index.html#contact"}, {"t": "LLM inference engine on Apple Silicon", "s": "Project", "h": "../work/engine.html"}, {"t": "PyTorch contributions: MPS, Inductor and AOTAutograd", "s": "Project", "h": "../work/pytorch.html"}, {"t": "Low-latency Nasdaq ITCH feed handler and order book", "s": "Project", "h": "../work/itch.html"}, {"t": "Legal language models: pretraining to retrieval", "s": "Project", "h": "../work/legal.html"}, {"t": "Physics-informed neural networks for crack-tip stresses", "s": "Project", "h": "../work/pinn.html"}, {"t": "First-principles design maps for steel precipitates", "s": "Project", "h": "../work/dft.html"}, {"t": "GNN-guided screening of cubic binaries for high bulk modulus", "s": "Project", "h": "../work/gnn.html"}, {"t": "Leakage-aware ML for perovskite solar cells", "s": "Project", "h": "../work/perovskite.html"}, {"t": "Research CV", "s": "PDF", "h": "../resumes/sunraj-patel-research.pdf"}, {"t": "ML / AI / DS resume", "s": "PDF", "h": "../resumes/sunraj-patel-ml-ai-ds.pdf"}, {"t": "SDE resume", "s": "PDF", "h": "../resumes/sunraj-patel-sde.pdf"}, {"t": "Product resume", "s": "PDF", "h": "../resumes/sunraj-patel-product.pdf"}, {"t": "GitHub", "s": "Link", "h": "https://github.com/sunraj-patel"}, {"t": "LinkedIn", "s": "Link", "h": "https://www.linkedin.com/in/sunraj-patel-b55a80196/"}, {"t": "Email", "s": "Link", "h": "mailto:sunrajp23@iitk.ac.in"}];</script>
+<script src="../site.js" defer></script>
+</body>
+</html>

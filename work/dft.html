@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First-principles design maps for steel precipitates · Sunraj Patel</title>
+<meta name="description" content="Which carbide or nitride precipitate should strengthen a given steel? Spin-polarised DFT on more than 20 phases, combined into design maps and a ranking.">
+<meta name="theme-color" content="#f5f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f161d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="First-principles design maps for steel precipitates · Sunraj Patel">
+<meta property="og:description" content="Which carbide or nitride precipitate should strengthen a given steel? Spin-polarised DFT on more than 20 phases, combined into design maps and a ranking.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sunraj-patel.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315212b'/%3E%3Cpath d='M12 46 C 24 44, 30 20, 52 16' fill='none' stroke='%238ea3ff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='42' r='4' fill='%23f5f6f3'/%3E%3Ccircle cx='28' cy='32' r='4' fill='%23f5f6f3'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Sunraj Patel</a>
+    <nav class="links" aria-label="Sections">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#thread">Research</a>
+      <a href="../index.html#papers">Publications</a>
+      <a href="../index.html#about">Background</a>
+      <a href="../index.html#resumes">Resumes</a>
+    </nav>
+    <div class="tools">
+      <button class="kbtn" data-palette aria-label="Search the site"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="kl">Search</span><kbd>⌘K</kbd></button>
+      <button class="kbtn theme" aria-label="Switch light or dark mode"><svg class="sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="case-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">Projects</a> <span aria-hidden="true">/</span> DFT design maps for steel precipitates</p>
+  <div class="w-meta"><span class="status prep">In preparation</span></div>
+  <h1>First-principles design maps for steel precipitates</h1>
+  <p class="dek">Which carbide or nitride precipitate should strengthen a given steel? Spin-polarised DFT on more than 20 phases, combined into design maps and a ranking.</p>
+  <dl class="facts"><div><dt>When</dt><dd>May–Jul 2026</dd></div><div><dt>With</dt><dd>IISc Bangalore, with Prof. Pikee Priya</dd></div><div><dt>My role</dt><dd>First author</dd></div><div><dt>Tools</dt><dd>Quantum ESPRESSO, PBEsol/PAW, pymatgen, TOPSIS</dd></div></dl>
+  <div class="kpis"><div><b class="num">20+</b><span>Mn-, Fe-, Cr-, Mo- and V-based carbide and nitride phases</span></div><div><b class="num">4</b><span>DFT descriptors combined in an equal-weight TOPSIS ranking</span></div><div><b class="num">MoN</b><span>and Cr<sub>3</sub>C<sub>2</sub> ranked first for ferritic steel</span></div></div>
+</div></header>
+<div class="wrap">
+  <div class="story">
+    <div class="prose"><h2>Approach</h2><p>For each phase: lattice parameters, elastic constants, formation and cohesive energies, and lattice and shear-modulus mismatch with bcc and fcc iron. Interface matching uses the ZSL algorithm in pymatgen.</p><h2>Result</h2><p>An equal-weight TOPSIS ranking puts MoN and Cr<sub>3</sub>C<sub>2</sub> first for ferritic steel and Mn<sub>5</sub>C<sub>2</sub> for austenitic Hadfield steel.</p><div class="caveat"><b>Sensitivity.</b> The top ranks hold when the weights change, but the Mn<sub>5</sub>C<sub>2</sub> result depends on the lattice-mismatch criterion.</div><h2>Manuscript</h2><p><i>Physics-Informed Design Maps for Nitride and Carbide Precipitates Selection in Tool and Hadfield Steels: A First-Principles Approach</i>, in preparation.</p><div class="case-links"><a class="btn line" href="https://github.com/sunraj-patel/iisc-dft-intern" target="_blank" rel="noopener">Code</a></div></div>
+    <div class="pin"><div class="plates"><figure class="plate-fig"><button class="pf" data-zoom="../img/p/dft/01-workflow.jpg" aria-label="Enlarge figure 1"><img src="../img/p/dft/01-workflow.jpg" alt="Workflow: DFT-relaxed structures yield mechanical, thermodynamic and interface descriptors, combined into design maps and a TOPSIS ranking." loading="eager"></button><figcaption><b>Fig. 1.</b> Workflow: DFT-relaxed structures yield mechanical, thermodynamic and interface descriptors, combined into design maps and a TOPSIS ranking.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/dft/02-convex-hulls-mn-mo.jpg" aria-label="Enlarge figure 2"><img src="../img/p/dft/02-convex-hulls-mn-mo.jpg" alt="Formation-energy convex hulls for Mn–C, Mn–N, Mo–C and Mo–N; stars mark metastable phases above the hull." loading="lazy"></button><figcaption><b>Fig. 2.</b> Formation-energy convex hulls for Mn–C, Mn–N, Mo–C and Mo–N; stars mark metastable phases above the hull.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/dft/03-stiffness-map.jpg" aria-label="Enlarge figure 3"><img src="../img/p/dft/03-stiffness-map.jpg" alt="Bulk versus shear modulus for the carbide and nitride precipitates; Mo-based compounds show exceptional stiffness." loading="lazy"></button><figcaption><b>Fig. 3.</b> Bulk versus shear modulus for the carbide and nitride precipitates; Mo-based compounds show exceptional stiffness.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/dft/04-ferrite-mismatch-map.jpg" aria-label="Enlarge figure 4"><img src="../img/p/dft/04-ferrite-mismatch-map.jpg" alt="Interface compatibility with ferrite: shear-modulus mismatch against lattice mismatch from ZSL interface matching." loading="lazy"></button><figcaption><b>Fig. 4.</b> Interface compatibility with ferrite: shear-modulus mismatch against lattice mismatch from ZSL interface matching.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/dft/05-ferrite-design-map-3d.jpg" aria-label="Enlarge figure 5"><img src="../img/p/dft/05-ferrite-design-map-3d.jpg" alt="Design map for the ferritic matrix combining shear-modulus mismatch, lattice mismatch and cohesive energy (blue: nitrides, red: carbides)." loading="lazy"></button><figcaption><b>Fig. 5.</b> Design map for the ferritic matrix combining shear-modulus mismatch, lattice mismatch and cohesive energy (blue: nitrides, red: carbides).</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/dft/06-topsis-ferrite.jpg" aria-label="Enlarge figure 6"><img src="../img/p/dft/06-topsis-ferrite.jpg" alt="TOPSIS ranking of candidate precipitates for ferritic steel from cohesive energy, formation energy, lattice and shear-modulus mismatch." loading="lazy"></button><figcaption><b>Fig. 6.</b> TOPSIS ranking of candidate precipitates for ferritic steel from cohesive energy, formation energy, lattice and shear-modulus mismatch.</figcaption></figure></div></div>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="gnn.html"><small>Previous</small><span>GNN-guided screening</span></a><a href="perovskite.html"><small>Next</small><span>Leakage-aware perovskite ML</span></a></nav>
+</div>
+</article></main>
+<footer><div class="wrap"><span>© 2026 Sunraj Patel. Last updated December 2026.</span><span><a href="https://github.com/sunraj-patel">GitHub</a> · <a href="https://www.linkedin.com/in/sunraj-patel-b55a80196/">LinkedIn</a> · <a href="mailto:sunrajp23@iitk.ac.in">Email</a></span></div></footer>
+<dialog class="palette" id="palette" aria-label="Search the site"><input type="search" placeholder="Jump to a project, section or resume" aria-label="Search"><ul></ul></dialog>
+<dialog class="zoom" id="zoom" aria-label="Figure"><img alt=""><p></p></dialog>
+<script>window.PALETTE=[{"t": "Home", "s": "Page", "h": "../index.html"}, {"t": "Selected work", "s": "Section", "h": "../index.html#work"}, {"t": "Research thread", "s": "Section", "h": "../index.html#thread"}, {"t": "Papers", "s": "Section", "h": "../index.html#papers"}, {"t": "Experience and education", "s": "Section", "h": "../index.html#about"}, {"t": "Contact", "s": "Section", "h": "../index.html#contact"}, {"t": "LLM inference engine on Apple Silicon", "s": "Project", "h": "../work/engine.html"}, {"t": "PyTorch contributions: MPS, Inductor and AOTAutograd", "s": "Project", "h": "../work/pytorch.html"}, {"t": "Low-latency Nasdaq ITCH feed handler and order book", "s": "Project", "h": "../work/itch.html"}, {"t": "Legal language models: pretraining to retrieval", "s": "Project", "h": "../work/legal.html"}, {"t": "Physics-informed neural networks for crack-tip stresses", "s": "Project", "h": "../work/pinn.html"}, {"t": "First-principles design maps for steel precipitates", "s": "Project", "h": "../work/dft.html"}, {"t": "GNN-guided screening of cubic binaries for high bulk modulus", "s": "Project", "h": "../work/gnn.html"}, {"t": "Leakage-aware ML for perovskite solar cells", "s": "Project", "h": "../work/perovskite.html"}, {"t": "Research CV", "s": "PDF", "h": "../resumes/sunraj-patel-research.pdf"}, {"t": "ML / AI / DS resume", "s": "PDF", "h": "../resumes/sunraj-patel-ml-ai-ds.pdf"}, {"t": "SDE resume", "s": "PDF", "h": "../resumes/sunraj-patel-sde.pdf"}, {"t": "Product resume", "s": "PDF", "h": "../resumes/sunraj-patel-product.pdf"}, {"t": "GitHub", "s": "Link", "h": "https://github.com/sunraj-patel"}, {"t": "LinkedIn", "s": "Link", "h": "https://www.linkedin.com/in/sunraj-patel-b55a80196/"}, {"t": "Email", "s": "Link", "h": "mailto:sunrajp23@iitk.ac.in"}];</script>
+<script src="../site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics-informed neural networks for crack-tip stresses · Sunraj Patel</title>
+<meta name="description" content="Near a crack tip, stress grows without bound and plain networks fail. Writing the known asymptotic solution into the network fixes that.">
+<meta name="theme-color" content="#f5f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f161d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Physics-informed neural networks for crack-tip stresses · Sunraj Patel">
+<meta property="og:description" content="Near a crack tip, stress grows without bound and plain networks fail. Writing the known asymptotic solution into the network fixes that.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sunraj-patel.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315212b'/%3E%3Cpath d='M12 46 C 24 44, 30 20, 52 16' fill='none' stroke='%238ea3ff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='42' r='4' fill='%23f5f6f3'/%3E%3Ccircle cx='28' cy='32' r='4' fill='%23f5f6f3'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Sunraj Patel</a>
+    <nav class="links" aria-label="Sections">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#thread">Research</a>
+      <a href="../index.html#papers">Publications</a>
+      <a href="../index.html#about">Background</a>
+      <a href="../index.html#resumes">Resumes</a>
+    </nav>
+    <div class="tools">
+      <button class="kbtn" data-palette aria-label="Search the site"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="kl">Search</span><kbd>⌘K</kbd></button>
+      <button class="kbtn theme" aria-label="Switch light or dark mode"><svg class="sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="case-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">Projects</a> <span aria-hidden="true">/</span> PINNs for crack-tip stresses</p>
+  <div class="w-meta"><span class="status pub">Published</span></div>
+  <h1>Physics-informed neural networks for crack-tip stresses</h1>
+  <p class="dek">Near a crack tip, stress grows without bound and plain networks fail. Writing the known asymptotic solution into the network fixes that.</p>
+  <dl class="facts"><div><dt>When</dt><dd>Aug–Nov 2025</dd></div><div><dt>With</dt><dd>IIT Kanpur, with Prof. Krishanu Biswas</dd></div><div><dt>My role</dt><dd>First author</dd></div><div><dt>Tools</dt><dd>PyTorch, Abaqus</dd></div></dl>
+  <div class="kpis"><div><b class="num">0.90–0.91</b><span>near-tip stress R² from sparse far-field data</span></div><div><b class="num">0.19</b><span>R² for a plain network trained on the same data</span></div><div><b class="num">1–2%</b><span>error in K<sub>I</sub> against Abaqus finite-element results</span></div></div>
+</div></header>
+<div class="wrap">
+  <div class="story">
+    <div class="prose"><h2>Approach</h2><p>The Williams Mode-I asymptotic solution goes into the PINN's displacement field, with the stress intensity factor K<sub>I</sub> as a trainable parameter. The 1/√r singularity is then part of the model rather than something it has to learn, and no mesh is needed.</p><h2>Result</h2><p>K<sub>I</sub> came within 1–2% of Abaqus ground truth on AA2050 and an Fe-Mn-Co-Cr high-entropy alloy. The same framework covers both alloys without retraining.</p><div class="case-links"><a class="btn line" href="https://doi.org/10.1088/1402-4896/aeb580" target="_blank" rel="noopener">Paper in Physica Scripta</a><a class="btn line" href="https://github.com/sunraj-patel/PINN-for-Stress-Analysis-in-In-Plane-Crack-Problems" target="_blank" rel="noopener">Code</a></div></div>
+    <div class="pin"><div class="plates"><figure class="chart"><div class="ch-top"><h4>Near-tip stress reconstruction, R²</h4></div>
+  <div class="hbar me"><span>PINN + Williams</span><span class="tr"><span class="fl" style="width:90%"></span></span><span class="v">0.90</span></div>
+  <div class="hbar"><span>Plain network</span><span class="tr"><span class="fl" style="width:19%"></span></span><span class="v">0.19</span></div>
+  <figcaption>Both trained on the same sparse far-field data.</figcaption></figure></div></div>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="legal.html"><small>Previous</small><span>Legal language models</span></a><a href="gnn.html"><small>Next</small><span>GNN-guided screening</span></a></nav>
+</div>
+</article></main>
+<footer><div class="wrap"><span>© 2026 Sunraj Patel. Last updated December 2026.</span><span><a href="https://github.com/sunraj-patel">GitHub</a> · <a href="https://www.linkedin.com/in/sunraj-patel-b55a80196/">LinkedIn</a> · <a href="mailto:sunrajp23@iitk.ac.in">Email</a></span></div></footer>
+<dialog class="palette" id="palette" aria-label="Search the site"><input type="search" placeholder="Jump to a project, section or resume" aria-label="Search"><ul></ul></dialog>
+<dialog class="zoom" id="zoom" aria-label="Figure"><img alt=""><p></p></dialog>
+<script>window.PALETTE=[{"t": "Home", "s": "Page", "h": "../index.html"}, {"t": "Selected work", "s": "Section", "h": "../index.html#work"}, {"t": "Research thread", "s": "Section", "h": "../index.html#thread"}, {"t": "Papers", "s": "Section", "h": "../index.html#papers"}, {"t": "Experience and education", "s": "Section", "h": "../index.html#about"}, {"t": "Contact", "s": "Section", "h": "../index.html#contact"}, {"t": "LLM inference engine on Apple Silicon", "s": "Project", "h": "../work/engine.html"}, {"t": "PyTorch contributions: MPS, Inductor and AOTAutograd", "s": "Project", "h": "../work/pytorch.html"}, {"t": "Low-latency Nasdaq ITCH feed handler and order book", "s": "Project", "h": "../work/itch.html"}, {"t": "Legal language models: pretraining to retrieval", "s": "Project", "h": "../work/legal.html"}, {"t": "Physics-informed neural networks for crack-tip stresses", "s": "Project", "h": "../work/pinn.html"}, {"t": "First-principles design maps for steel precipitates", "s": "Project", "h": "../work/dft.html"}, {"t": "GNN-guided screening of cubic binaries for high bulk modulus", "s": "Project", "h": "../work/gnn.html"}, {"t": "Leakage-aware ML for perovskite solar cells", "s": "Project", "h": "../work/perovskite.html"}, {"t": "Research CV", "s": "PDF", "h": "../resumes/sunraj-patel-research.pdf"}, {"t": "ML / AI / DS resume", "s": "PDF", "h": "../resumes/sunraj-patel-ml-ai-ds.pdf"}, {"t": "SDE resume", "s": "PDF", "h": "../resumes/sunraj-patel-sde.pdf"}, {"t": "Product resume", "s": "PDF", "h": "../resumes/sunraj-patel-product.pdf"}, {"t": "GitHub", "s": "Link", "h": "https://github.com/sunraj-patel"}, {"t": "LinkedIn", "s": "Link", "h": "https://www.linkedin.com/in/sunraj-patel-b55a80196/"}, {"t": "Email", "s": "Link", "h": "mailto:sunrajp23@iitk.ac.in"}];</script>
+<script src="../site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM inference engine on Apple Silicon · Sunraj Patel</title>
+<meta name="description" content="A from-scratch serving engine for Qwen2.5-0.5B with a paged KV cache, continuous batching and int4/int8 weights, benchmarked against llama.cpp and mlx_lm on the same laptop.">
+<meta name="theme-color" content="#f5f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f161d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="LLM inference engine on Apple Silicon · Sunraj Patel">
+<meta property="og:description" content="A from-scratch serving engine for Qwen2.5-0.5B with a paged KV cache, continuous batching and int4/int8 weights, benchmarked against llama.cpp and mlx_lm on the same laptop.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sunraj-patel.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315212b'/%3E%3Cpath d='M12 46 C 24 44, 30 20, 52 16' fill='none' stroke='%238ea3ff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='42' r='4' fill='%23f5f6f3'/%3E%3Ccircle cx='28' cy='32' r='4' fill='%23f5f6f3'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Sunraj Patel</a>
+    <nav class="links" aria-label="Sections">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#thread">Research</a>
+      <a href="../index.html#papers">Publications</a>
+      <a href="../index.html#about">Background</a>
+      <a href="../index.html#resumes">Resumes</a>
+    </nav>
+    <div class="tools">
+      <button class="kbtn" data-palette aria-label="Search the site"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="kl">Search</span><kbd>⌘K</kbd></button>
+      <button class="kbtn theme" aria-label="Switch light or dark mode"><svg class="sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="case-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">Projects</a> <span aria-hidden="true">/</span> LLM inference engine</p>
+  <div class="w-meta"></div>
+  <h1>LLM inference engine on Apple Silicon</h1>
+  <p class="dek">A from-scratch serving engine for Qwen2.5-0.5B with a paged KV cache, continuous batching and int4/int8 weights, benchmarked against llama.cpp and mlx_lm on the same laptop.</p>
+  <dl class="facts"><div><dt>When</dt><dd>Dec 2026</dd></div><div><dt>With</dt><dd>Personal project</dd></div><div><dt>My role</dt><dd>Design, specification, profiling and benchmarks. Code written with Claude Code under my direction.</dd></div><div><dt>Tools</dt><dd>MLX, C++ (NEON), pybind11, FastAPI</dd></div></dl>
+  <div class="kpis"><div><b class="num">220</b><span>tok/s decode at 4-bit for one request; llama.cpp q4_k_m does 196</span></div><div><b class="num">823</b><span>tok/s in total across eight requests; llama.cpp does 485</span></div><div><b class="num">44 → 98</b><span>tok/s for bf16 single-request decode after profiling</span></div></div>
+</div></header>
+<div class="wrap">
+  <div class="story">
+    <div class="prose"><h2>What it does</h2><p>The engine serves a 0.5B-parameter model the way production servers do, scaled down to one laptop. Requests stream through an OpenAI-compatible API, and a ten-page web UI shows what is happening inside: attention heads, the logit lens, block allocation and scheduling.</p><h2>How it works</h2><ul><li><b>Paged KV cache.</b> Keys and values live in 16-token blocks. Shared prompt prefixes are found with chained block hashes and reused through reference counts, with copy-on-write and an LRU cache of finished prefixes.</li><li><b>Scheduler.</b> Continuous batching with chunked prefill, so new requests join the running batch at the next step. A static gang-scheduling mode is kept for comparison.</li><li><b>Quantization.</b> int8 and int4 group-quantized weights, including the tied 152K-wide output head (988 → 525 → 278 MB), plus an int8 KV cache. A separate C++ NEON path runs int8 decode on the CPU alone, at about 66 tok/s in one short run.</li><li><b>Tests.</b> 38 tests, including paged-versus-contiguous logits within bf16 tolerance.</li></ul><h2>Limitations</h2><div class="caveat"><b>mlx_lm is faster at every batch size.</b> Each layer gathers the paged cache into a dense tensor before attention, and the step loop runs in Python. Closing the gap needs a fused paged-attention Metal kernel.</div><p>At 8-bit with one request, llama.cpp is ahead (179 vs 145 tok/s). The quantization formats also differ (MLX affine group-64 against GGUF q4_k_m), so the llama.cpp comparison is close but not identical. Continuous batching gave no throughput gain on equal-length requests (static 559, continuous 540 tok/s); its benefit is latency when requests arrive over time.</p><div class="case-links"></div></div>
+    <div class="pin"><div class="plates"><figure class="chart" data-chart="engine">
+  <div class="ch-top"><h4>4-bit decode throughput, tokens/s</h4>
+    <div class="seg" role="group" aria-label="Requests"><button aria-pressed="true" data-k="1">1 request</button><button aria-pressed="false" data-k="8">8 requests</button></div></div>
+  <div class="hbar"><span>mlx_lm</span><span class="tr"><span class="fl" data-1="326" data-8="1494"></span></span><span class="v">326</span></div>
+  <div class="hbar me"><span>This engine</span><span class="tr"><span class="fl" data-1="220" data-8="823"></span></span><span class="v">220</span></div>
+  <div class="hbar"><span>llama.cpp q4_k_m</span><span class="tr"><span class="fl" data-1="196" data-8="485"></span></span><span class="v">196</span></div>
+  <figcaption>M3 Pro, 18 GB, Qwen2.5-0.5B, prompt 256 and 128 generated tokens, decode phase only. Eight requests shows total throughput. MLX and GGUF 4-bit formats differ.</figcaption>
+</figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/engine/07-kv-cache.jpg" aria-label="Enlarge figure 1"><img src="../img/p/engine/07-kv-cache.jpg" alt="Paged KV cache serving concurrent requests. Three blocks of a shared prompt are reused by all of them." loading="eager"></button><figcaption><b>Fig. 1.</b> Paged KV cache serving concurrent requests. Three blocks of a shared prompt are reused by all of them.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/engine/09-scheduler-vs-static.jpg" aria-label="Enlarge figure 2"><img src="../img/p/engine/09-scheduler-vs-static.jpg" alt="Continuous batching on a live run, beside a simulated static scheduler for the same arrivals." loading="lazy"></button><figcaption><b>Fig. 2.</b> Continuous batching on a live run, beside a simulated static scheduler for the same arrivals.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/engine/04-attention.jpg" aria-label="Enlarge figure 3"><img src="../img/p/engine/04-attention.jpg" alt="A head in layer 9 completing a repeated phrase, with all 336 heads alongside." loading="lazy"></button><figcaption><b>Fig. 3.</b> A head in layer 9 completing a repeated phrase, with all 336 heads alongside.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/engine/05-logit-lens.jpg" aria-label="Enlarge figure 4"><img src="../img/p/engine/05-logit-lens.jpg" alt="Logit lens: the answer &quot;Paris&quot; emerges only in the last layers." loading="lazy"></button><figcaption><b>Fig. 4.</b> Logit lens: the answer &quot;Paris&quot; emerges only in the last layers.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/engine/11-benchmarks.jpg" aria-label="Enlarge figure 5"><img src="../img/p/engine/11-benchmarks.jpg" alt="Benchmarks against mlx_lm and llama.cpp on the same machine, decode phase only." loading="lazy"></button><figcaption><b>Fig. 5.</b> Benchmarks against mlx_lm and llama.cpp on the same machine, decode phase only.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/engine/02-chat.jpg" aria-label="Enlarge figure 6"><img src="../img/p/engine/02-chat.jpg" alt="Streaming chat with per-token uncertainty and alternatives." loading="lazy"></button><figcaption><b>Fig. 6.</b> Streaming chat with per-token uncertainty and alternatives.</figcaption></figure></div></div>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="perovskite.html"><small>Previous</small><span>Leakage-aware perovskite ML</span></a><a href="pytorch.html"><small>Next</small><span>PyTorch contributions</span></a></nav>
+</div>
+</article></main>
+<footer><div class="wrap"><span>© 2026 Sunraj Patel. Last updated December 2026.</span><span><a href="https://github.com/sunraj-patel">GitHub</a> · <a href="https://www.linkedin.com/in/sunraj-patel-b55a80196/">LinkedIn</a> · <a href="mailto:sunrajp23@iitk.ac.in">Email</a></span></div></footer>
+<dialog class="palette" id="palette" aria-label="Search the site"><input type="search" placeholder="Jump to a project, section or resume" aria-label="Search"><ul></ul></dialog>
+<dialog class="zoom" id="zoom" aria-label="Figure"><img alt=""><p></p></dialog>
+<script>window.PALETTE=[{"t": "Home", "s": "Page", "h": "../index.html"}, {"t": "Selected work", "s": "Section", "h": "../index.html#work"}, {"t": "Research thread", "s": "Section", "h": "../index.html#thread"}, {"t": "Papers", "s": "Section", "h": "../index.html#papers"}, {"t": "Experience and education", "s": "Section", "h": "../index.html#about"}, {"t": "Contact", "s": "Section", "h": "../index.html#contact"}, {"t": "LLM inference engine on Apple Silicon", "s": "Project", "h": "../work/engine.html"}, {"t": "PyTorch contributions: MPS, Inductor and AOTAutograd", "s": "Project", "h": "../work/pytorch.html"}, {"t": "Low-latency Nasdaq ITCH feed handler and order book", "s": "Project", "h": "../work/itch.html"}, {"t": "Legal language models: pretraining to retrieval", "s": "Project", "h": "../work/legal.html"}, {"t": "Physics-informed neural networks for crack-tip stresses", "s": "Project", "h": "../work/pinn.html"}, {"t": "First-principles design maps for steel precipitates", "s": "Project", "h": "../work/dft.html"}, {"t": "GNN-guided screening of cubic binaries for high bulk modulus", "s": "Project", "h": "../work/gnn.html"}, {"t": "Leakage-aware ML for perovskite solar cells", "s": "Project", "h": "../work/perovskite.html"}, {"t": "Research CV", "s": "PDF", "h": "../resumes/sunraj-patel-research.pdf"}, {"t": "ML / AI / DS resume", "s": "PDF", "h": "../resumes/sunraj-patel-ml-ai-ds.pdf"}, {"t": "SDE resume", "s": "PDF", "h": "../resumes/sunraj-patel-sde.pdf"}, {"t": "Product resume", "s": "PDF", "h": "../resumes/sunraj-patel-product.pdf"}, {"t": "GitHub", "s": "Link", "h": "https://github.com/sunraj-patel"}, {"t": "LinkedIn", "s": "Link", "h": "https://www.linkedin.com/in/sunraj-patel-b55a80196/"}, {"t": "Email", "s": "Link", "h": "mailto:sunrajp23@iitk.ac.in"}];</script>
+<script src="../site.js" defer></script>
+</body>
+</html>

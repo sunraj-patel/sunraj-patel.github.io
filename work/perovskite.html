@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leakage-aware ML for perovskite solar cells · Sunraj Patel</title>
+<meta name="description" content="Predicting solar-cell efficiency from 41,107 device records looks accurate until you hold out whole publications. Then a third of the apparent skill disappears.">
+<meta name="theme-color" content="#f5f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f161d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Leakage-aware ML for perovskite solar cells · Sunraj Patel">
+<meta property="og:description" content="Predicting solar-cell efficiency from 41,107 device records looks accurate until you hold out whole publications. Then a third of the apparent skill disappears.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sunraj-patel.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315212b'/%3E%3Cpath d='M12 46 C 24 44, 30 20, 52 16' fill='none' stroke='%238ea3ff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='42' r='4' fill='%23f5f6f3'/%3E%3Ccircle cx='28' cy='32' r='4' fill='%23f5f6f3'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Sunraj Patel</a>
+    <nav class="links" aria-label="Sections">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#thread">Research</a>
+      <a href="../index.html#papers">Publications</a>
+      <a href="../index.html#about">Background</a>
+      <a href="../index.html#resumes">Resumes</a>
+    </nav>
+    <div class="tools">
+      <button class="kbtn" data-palette aria-label="Search the site"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="kl">Search</span><kbd>⌘K</kbd></button>
+      <button class="kbtn theme" aria-label="Switch light or dark mode"><svg class="sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="case-head"><div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">Projects</a> <span aria-hidden="true">/</span> Leakage-aware perovskite ML</p>
+  <div class="w-meta"></div>
+  <h1>Leakage-aware ML for perovskite solar cells</h1>
+  <p class="dek">Predicting solar-cell efficiency from 41,107 device records looks accurate until you hold out whole publications. Then a third of the apparent skill disappears.</p>
+  <dl class="facts"><div><dt>When</dt><dd>Jan–Apr 2026</dd></div><div><dt>With</dt><dd>Undergraduate project, IIT Kanpur, with Prof. Shikhar Misra</dd></div><div><dt>My role</dt><dd>Modelling, LLM extraction and PerovAgents</dd></div><div><dt>Tools</dt><dd>CatBoost, XGBoost, SHAP, local LLMs, SCAPS-1D</dd></div></dl>
+  <div class="kpis"><div><b class="num">41,107</b><span>device records from 7,326 publications</span></div><div><b class="num">2,835</b><span>papers read by a local LLM to extract extra features</span></div><div><b class="num">69%</b><span>of the variance in efficiency lies between papers</span></div></div>
+</div></header>
+<div class="wrap">
+  <div class="story">
+    <div class="prose"><h2>Approach</h2><p>A CatBoost–XGBoost ensemble predicts power conversion efficiency from 179 descriptors, plus features that a local LLM extracted from the full texts of 2,835 papers. Every result is reported twice: on a random record split and on a split that holds out whole publications (grouped by DOI).</p><h2>Result</h2><p>Most of the variance sits between papers, so a random split lets the model recognise the paper rather than the physics. Under the grouped split, test R² falls from 0.632 to 0.416, and the LLM-extracted features give no reproducible gain.</p><h2>PerovAgents</h2><p>A multi-agent system that links database queries, literature retrieval, the predictor and SCAPS-1D device simulation across 13 tools, with a verification gate and a trace of every tool call.</p><div class="caveat"><b>Note.</b> The 105-question benchmark below used the rules-based planner, not the LLM planner.</div><div class="case-links"><a class="btn line" href="https://github.com/sunraj-patel/ugp-psc" target="_blank" rel="noopener">Code</a></div></div>
+    <div class="pin"><div class="plates"><figure class="chart" data-chart="split">
+  <div class="ch-top"><h4>Test R² for power conversion efficiency</h4>
+    <div class="seg" role="group" aria-label="Split"><button aria-pressed="true" data-k="r">Random split</button><button aria-pressed="false" data-k="g">Hold out papers</button></div></div>
+  <div class="vbars">
+    <div class="vb"><span class="val">0.632</span><span class="col" data-r="0.632" data-g="0.416"></span></div>
+    <div class="vb"><span class="val">0.603</span><span class="col" data-r="0.603" data-g="0.300"></span></div>
+    <div class="vb"><span class="val">0.659</span><span class="col" data-r="0.659" data-g="0.413"></span></div>
+  </div>
+  <div class="vlabels"><span>All devices</span><span>p-i-n</span><span>n-i-p</span></div>
+  <figcaption>CatBoost–XGBoost ensemble, mean of 5 repeats. "Hold out papers" groups the split by DOI, so no publication appears in both training and test.</figcaption>
+</figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/psc-ml/01-pipeline.jpg" aria-label="Enlarge figure 1"><img src="../img/p/psc-ml/01-pipeline.jpg" alt="Workflow: Perovskite Database records plus material-property descriptors, LLM-mined candidate features, DOI-grouped splitting, CatBoost-XGBoost ensemble, SHAP." loading="eager"></button><figcaption><b>Fig. 1.</b> Workflow: Perovskite Database records plus material-property descriptors, LLM-mined candidate features, DOI-grouped splitting, CatBoost-XGBoost ensemble, SHAP.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/psc-ml/02-random-vs-doi-split.jpg" aria-label="Enlarge figure 2"><img src="../img/p/psc-ml/02-random-vs-doi-split.jpg" alt="Ensemble R² drops from 0.632 (random split) to 0.416 when whole publications are held out (DOI-grouped)." loading="lazy"></button><figcaption><b>Fig. 2.</b> Ensemble R² drops from 0.632 (random split) to 0.416 when whole publications are held out (DOI-grouped).</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/psc-ml/03-prediction-diagnostics.jpg" aria-label="Enlarge figure 3"><img src="../img/p/psc-ml/03-prediction-diagnostics.jpg" alt="Predictions on held-out publications compress toward the centre: high-PCE devices are underpredicted, low-PCE devices overpredicted." loading="lazy"></button><figcaption><b>Fig. 3.</b> Predictions on held-out publications compress toward the centre: high-PCE devices are underpredicted, low-PCE devices overpredicted.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/psc-ml/04-shap-attribution.jpg" aria-label="Enlarge figure 4"><img src="../img/p/psc-ml/04-shap-attribution.jpg" alt="SHAP attribution by feature group and top 15 predictors; process and material-property descriptors dominate." loading="lazy"></button><figcaption><b>Fig. 4.</b> SHAP attribution by feature group and top 15 predictors; process and material-property descriptors dominate.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/psc-ml/05-llm-feature-ablation.jpg" aria-label="Enlarge figure 5"><img src="../img/p/psc-ml/05-llm-feature-ablation.jpg" alt="Feature-tier ablation: material properties improve R² on unseen publications; 36 LLM-derived flags add no reproducible gain." loading="lazy"></button><figcaption><b>Fig. 5.</b> Feature-tier ablation: material properties improve R² on unseen publications; 36 LLM-derived flags add no reproducible gain.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/perovagents/01-agent-pipeline.jpg" aria-label="Enlarge figure 6"><img src="../img/p/perovagents/01-agent-pipeline.jpg" alt="Pipeline: task analyzer, planner, schema gate, executor over 13 tools, verifier; missing evidence triggers re-planning." loading="lazy"></button><figcaption><b>Fig. 6.</b> Pipeline: task analyzer, planner, schema gate, executor over 13 tools, verifier; missing evidence triggers re-planning.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/perovagents/02-gated-cells.jpg" aria-label="Enlarge figure 7"><img src="../img/p/perovagents/02-gated-cells.jpg" alt="Refactored path: four domain cells, each an agent, tool and deterministic verification gate with up to three attempts." loading="lazy"></button><figcaption><b>Fig. 7.</b> Refactored path: four domain cells, each an agent, tool and deterministic verification gate with up to three attempts.</figcaption></figure><figure class="plate-fig"><button class="pf" data-zoom="../img/p/perovagents/03-benchmark-by-category.jpg" aria-label="Enlarge figure 8"><img src="../img/p/perovagents/03-benchmark-by-category.jpg" alt="Pilot run of the rules-based planner on 105 questions: 76% of answers verified sufficient, 54% with the exact tool choice." loading="lazy"></button><figcaption><b>Fig. 8.</b> Pilot run of the rules-based planner on 105 questions: 76% of answers verified sufficient, 54% with the exact tool choice.</figcaption></figure></div></div>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="dft.html"><small>Previous</small><span>DFT design maps for steel precipitates</span></a><a href="engine.html"><small>Next</small><span>LLM inference engine</span></a></nav>
+</div>
+</article></main>
+<footer><div class="wrap"><span>© 2026 Sunraj Patel. Last updated December 2026.</span><span><a href="https://github.com/sunraj-patel">GitHub</a> · <a href="https://www.linkedin.com/in/sunraj-patel-b55a80196/">LinkedIn</a> · <a href="mailto:sunrajp23@iitk.ac.in">Email</a></span></div></footer>
+<dialog class="palette" id="palette" aria-label="Search the site"><input type="search" placeholder="Jump to a project, section or resume" aria-label="Search"><ul></ul></dialog>
+<dialog class="zoom" id="zoom" aria-label="Figure"><img alt=""><p></p></dialog>
+<script>window.PALETTE=[{"t": "Home", "s": "Page", "h": "../index.html"}, {"t": "Selected work", "s": "Section", "h": "../index.html#work"}, {"t": "Research thread", "s": "Section", "h": "../index.html#thread"}, {"t": "Papers", "s": "Section", "h": "../index.html#papers"}, {"t": "Experience and education", "s": "Section", "h": "../index.html#about"}, {"t": "Contact", "s": "Section", "h": "../index.html#contact"}, {"t": "LLM inference engine on Apple Silicon", "s": "Project", "h": "../work/engine.html"}, {"t": "PyTorch contributions: MPS, Inductor and AOTAutograd", "s": "Project", "h": "../work/pytorch.html"}, {"t": "Low-latency Nasdaq ITCH feed handler and order book", "s": "Project", "h": "../work/itch.html"}, {"t": "Legal language models: pretraining to retrieval", "s": "Project", "h": "../work/legal.html"}, {"t": "Physics-informed neural networks for crack-tip stresses", "s": "Project", "h": "../work/pinn.html"}, {"t": "First-principles design maps for steel precipitates", "s": "Project", "h": "../work/dft.html"}, {"t": "GNN-guided screening of cubic binaries for high bulk modulus", "s": "Project", "h": "../work/gnn.html"}, {"t": "Leakage-aware ML for perovskite solar cells", "s": "Project", "h": "../work/perovskite.html"}, {"t": "Research CV", "s": "PDF", "h": "../resumes/sunraj-patel-research.pdf"}, {"t": "ML / AI / DS resume", "s": "PDF", "h": "../resumes/sunraj-patel-ml-ai-ds.pdf"}, {"t": "SDE resume", "s": "PDF", "h": "../resumes/sunraj-patel-sde.pdf"}, {"t": "Product resume", "s": "PDF", "h": "../resumes/sunraj-patel-product.pdf"}, {"t": "GitHub", "s": "Link", "h": "https://github.com/sunraj-patel"}, {"t": "LinkedIn", "s": "Link", "h": "https://www.linkedin.com/in/sunraj-patel-b55a80196/"}, {"t": "Email", "s": "Link", "h": "mailto:sunrajp23@iitk.ac.in"}];</script>
+<script src="../site.js" defer></script>
+</body>
+</html>
