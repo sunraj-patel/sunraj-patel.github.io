@@ -392,3 +392,4 @@ dialog.sheet::backdrop { background: rgba(20,22,21,.55); backdrop-filter: blur(4
   dialog.sheet[open], dialog.sheet::backdrop { animation: none; }
   .carousel .track { scroll-behavior: auto; }
 }
+@media (min-width: 981px) { #engineering .grid { grid-template-columns: repeat(2, 1fr); } }
