@@ -413,3 +413,7 @@ dialog.sheet::backdrop { background: rgba(20,22,21,.55); backdrop-filter: blur(4
 .cover.brand .logo-ig { width: 58%; height: auto; }
 .cover.brand .ov-dot { fill: #e8a06f; }
 [data-theme="dark"] .cover.brand .ov-dot { fill: #f3c39f; }
+.cover.brand .logo-ll { width: 70%; height: auto; overflow: visible; text-transform: none; }
+.cover.brand .logo-ll text { text-transform: none; font-family: inherit; }
+.cover.brand .ll-blade { fill: #e8a06f; }
+[data-theme="dark"] .cover.brand .ll-blade { fill: #f3c39f; }

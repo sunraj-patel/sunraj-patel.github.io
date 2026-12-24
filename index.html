@@ -49,12 +49,12 @@
     <p class="eyebrow">Scientific machine learning · Computational materials science · Deep learning · ML systems · LLM agents</p>
     <h1>Sunraj Patel</h1>
     <p class="intro">I'm a final-year B.Tech student in Materials Science and Engineering at IIT Kanpur, with a minor in Machine Learning. My research asks how models can carry enough scientific structure to <span class="circ">stay reliable</span> outside the data they were trained on: physics built into neural networks, ML screening <span class="uline">checked against first-principles calculations</span>, and evaluation that doesn't leak.</p>
-    <p class="intro second">I also build systems: eight open-source PRs across PyTorch, OpenVINO and PyTorch-Ignite (one merged so far), an LLM inference engine for Apple Silicon, and a low-latency C++20 order book for Nasdaq ITCH data.</p>
+    <p class="intro second">I also build systems: nine open-source PRs across PyTorch, OpenVINO, llama.cpp and PyTorch-Ignite (one merged so far), an LLM inference engine for Apple Silicon, and a low-latency C++20 order book for Nasdaq ITCH data.</p>
     <ul class="stats" aria-label="At a glance">
       <li><b>1</b>journal paper</li>
       <li><b>1</b>arXiv preprint</li>
       <li><b>1</b>manuscript submitted</li>
-      <li><b>8</b>open-source PRs, 1 merged</li>
+      <li><b>9</b>open-source PRs, 1 merged</li>
     </ul>
     <div class="hero-cta" aria-label="Resumes">
       <a class="btn" href="resumes/sunraj-patel-research.pdf" target="_blank" rel="noopener">Research CV</a>
@@ -402,6 +402,36 @@
           <div class="links">
             <a href="https://github.com/pytorch/ignite/pull/3998" target="_blank" rel="noopener">PR #3998 ↗</a>
             <a href="https://github.com/pytorch/ignite/issues/2977" target="_blank" rel="noopener">Issue #2977 ↗</a>
+          </div>
+        </div>
+        </template>
+      </article>
+      <article class="card" data-tags="systems ml">
+        <a class="card-link" href="#p-llama" aria-label="Open llama.cpp pull request">
+          <div class="cover brand" aria-hidden="true"><svg class="logo logo-ll" viewBox="0 0 1500 600" role="img" aria-label="llama.cpp" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M600 392L504.249 558L504.137 557.929C487.252 584.069 458.193 600 426.864 600H120L240 392H600Z"/><path class="ll-blade" d="M240 392H0L199.602 46.0254C216.032 17.5463 246.411 3.25756e-05 279.29 0H466.154L240 392Z"/><text x="690" y="410" fill="currentColor" font-size="230" font-weight="600" textLength="790" lengthAdjust="spacingAndGlyphs">llama.cpp</text></svg><ul class="prs"><li>#35410<i>open</i></li><li>1.35× kernel</li><li>+15% prefill</li></ul></div>
+          <div class="card-body">
+            <div class="card-meta"><span>Dec 2026</span><span class="badge open">Open PR</span></div>
+            <h3>llama.cpp: NEON dot product for 1.58-bit weights</h3>
+            <p class="one">An Arm NEON kernel for PTQ1_0 × Q8_0 dot products, replacing the scalar fallback: 1.35× faster per row on an M3 Pro. In review.</p>
+          </div>
+        </a>
+        <template id="p-llama">
+          <header class="sheet-head">
+            <div class="card-meta"><span>Dec 2026</span><span class="badge open">Open PR</span></div>
+            <h2>llama.cpp: NEON dot product for 1.58-bit weights</h2>
+            <p class="where">Open source · C, Arm NEON intrinsics · in review, not merged yet</p>
+          </header>
+          
+          <div class="sheet-body">
+          <ul class="tags"><li>llama.cpp / ggml</li><li>Arm NEON</li><li>Quantization</li><li>Benchmarking</li></ul>
+          <ul>
+            <li><b>The problem.</b> On Arm CPUs, ternary PTQ1_0 weights used the generic scalar kernel, which decodes each 128-wide block into a temporary buffer one trit at a time.</li>
+            <li><b>The kernel</b> (#35410). Decodes the base-3 bytes with a multiply and two byte compares, in element order so no shuffles are needed, then uses the dot-product instructions against the four Q8_0 blocks that cover each PTQ1_0 block. Without dotprod it falls back to the generic code, because an emulated version was slower (0.88×).</li>
+            <li><b>Results on an M3 Pro, CPU only.</b> One 14,336-wide row: 0.446 µs vs 0.601 µs (1.35×). SmolLM2-135M in PTQ1_0: prompt processing about 1,950 → 2,250 tokens/s and generation about 720 → 785 tokens/s. Not tested on other CPUs.</li>
+            <li><b>Correctness.</b> <code>test-quantize-fns</code> passes on native and generic builds; a separate check of 800 random cases against a double-precision reference gave a maximum relative error of 3.9e-8.</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/ggml-org/llama.cpp/pull/35410" target="_blank" rel="noopener">PR #35410 ↗</a>
           </div>
         </div>
         </template>
