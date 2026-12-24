@@ -312,68 +312,68 @@
         </template>
       </article>
       <article class="card" data-tags="systems ml">
-        <a class="card-link" href="#p-pytorch" aria-label="Open PyTorch contributions: AOTAutograd, MPS and Inductor">
-          <div class="cover stat" aria-hidden="true"><b>3</b><span>PyTorch PRs, 1 merged: AOTAutograd, MPS, Inductor</span></div>
+        <a class="card-link" href="#p-pytorch" aria-label="Open PyTorch and PyTorch-Ignite contributions">
+          <div class="cover brand" aria-hidden="true"><svg class="logo logo-pt" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="PyTorch" xmlns="http://www.w3.org/2000/svg"><path d="M12.005 0L4.952 7.053a9.865 9.865 0 000 14.022 9.866 9.866 0 0014.022 0c3.984-3.9 3.986-10.205.085-14.023l-1.744 1.743c2.904 2.905 2.904 7.634 0 10.538s-7.634 2.904-10.538 0-2.904-7.634 0-10.538l4.647-4.646.582-.665zm3.568 3.899a1.327 1.327 0 00-1.327 1.327 1.327 1.327 0 001.327 1.328A1.327 1.327 0 0016.9 5.226 1.327 1.327 0 0015.573 3.9z"/></svg><ul class="prs"><li class=m>#209217<i>merged</i></li><li>#209214<i>open</i></li><li>#209189<i>open</i></li><li>Ignite #3998<i>open</i></li></ul></div>
           <div class="card-body">
-            <div class="card-meta"><span>Dec 2026</span><span class="badge pub">1 merged, 2 open</span></div>
-            <h3>PyTorch contributions: AOTAutograd, MPS and Inductor</h3>
-            <p class="one">Three fixes for silently wrong gradients and codegen bugs, each with regression tests. The AOTAutograd fix is merged.</p>
+            <div class="card-meta"><span>Dec 2026</span><span class="badge pub">1 merged, 3 open</span></div>
+            <h3>PyTorch: AOTAutograd, MPS, Inductor and Ignite</h3>
+            <p class="one">Fixes for silently wrong gradients and codegen bugs, each with regression tests, plus AMP on Apple GPUs in PyTorch-Ignite. The AOTAutograd fix is merged.</p>
           </div>
         </a>
         <template id="p-pytorch">
           <header class="sheet-head">
-            <div class="card-meta"><span>Dec 2026</span><span class="badge pub">1 merged, 2 open</span></div>
-            <h2>PyTorch contributions: AOTAutograd, MPS and Inductor</h2>
+            <div class="card-meta"><span>Dec 2026</span><span class="badge pub">1 merged, 3 open</span></div>
+            <h2>PyTorch: AOTAutograd, MPS, Inductor and Ignite</h2>
             <p class="where">Open source · Metal, C++, Python</p>
           </header>
           
           <div class="sheet-body">
-          <ul class="tags"><li>Metal (MSL)</li><li>torch.compile</li><li>Autograd</li><li>Testing</li></ul>
+          <ul class="tags"><li>Metal (MSL)</li><li>torch.compile</li><li>Autograd</li><li>AMP</li><li>Testing</li></ul>
           <ul>
             <li><b>AOTAutograd: honor custom autograd.Function backward for views of its output</b> (merged; fixes #200572). When a compiled graph returned a view of a custom Function's output, the custom backward was skipped and the gradient was wrong (1 per element instead of eager's 2 in the issue's repro). The fix classifies these outputs correctly for Python and C++ Functions, and new tests match eager on aot_eager and inductor. <b>Merged</b> into PyTorch in December 2026.</li>
             <li><b>MPS embedding_bag: honor scale_grad_by_freq</b> (fixes #190061). I wrote Metal kernels for per-row frequency counting and sum/mean backward, checked them against hand-computed references, then used CPU as the test oracle across 3 float and 2 index dtypes, sum/mean and <code>padding_idx</code>.</li>
             <li><b>Fix MetalExprPrinter._print_Where precedence</b> (fixes #201441). I root-caused why valid bounds checks failed under dynamic shapes and added the fix and a regression test; the Inductor-MPS suite passes (112 tests).</li>
+                      <li><b>PyTorch-Ignite: AMP on MPS</b> (#3998, open; fixes #2977). The supervised trainer and evaluator now allow <code>amp_mode="amp"</code> on Apple GPUs, choose the right autocast device and create an MPS gradient scaler.</li>
           </ul>
           <div class="links">
             <a href="https://github.com/pytorch/pytorch/pull/209217" target="_blank" rel="noopener">PR #209217 (merged) ↗</a>
             <a href="https://github.com/pytorch/pytorch/commit/4663760e67e6edf7317eaae0a6dbd10bb68f2e0f" target="_blank" rel="noopener">Merged commit ↗</a>
             <a href="https://github.com/pytorch/pytorch/pull/209214" target="_blank" rel="noopener">PR #209214 ↗</a>
             <a href="https://github.com/pytorch/pytorch/pull/209189" target="_blank" rel="noopener">PR #209189 ↗</a>
+            <a href="https://github.com/pytorch/ignite/pull/3998" target="_blank" rel="noopener">Ignite #3998 ↗</a>
           </div>
         </div>
         </template>
       </article>
       <article class="card" data-tags="systems ml">
-        <a class="card-link" href="#p-oss" aria-label="Open OpenVINO and PyTorch-Ignite pull requests">
-          <div class="cover stat" aria-hidden="true"><b>5</b><span>open PRs: OpenVINO and PyTorch-Ignite</span></div>
+        <a class="card-link" href="#p-oss" aria-label="Open OpenVINO pull requests">
+          <div class="cover brand" aria-hidden="true"><svg class="logo logo-ov" viewBox="0 0 989 266" fill="currentColor" role="img" aria-label="OpenVINO" xmlns="http://www.w3.org/2000/svg"> <g transform="matrix(0.75,0,0,0.75,0,0)"> <g id="OpenVINO-logo-RGB"  transform="matrix(1.02932,0,0,0.368913,0,0)"> <g transform="matrix(0.971518,0,0,2.71067,0,0)"> </g> <g transform="matrix(0.881872,0,0,2.46054,-51.0225,-426.345)"> <path d="M243.277,255.765C300.084,255.765 346.204,301.885 346.204,358.692C346.204,415.5 300.084,461.62 243.277,461.62C186.469,461.62 140.349,415.5 140.349,358.692C140.349,301.885 186.469,255.765 243.277,255.765ZM243.277,285.147C283.867,285.147 316.822,318.102 316.822,358.692C316.822,399.283 283.867,432.238 243.277,432.238C202.686,432.238 169.731,399.283 169.731,358.692C169.731,318.102 202.686,285.147 243.277,285.147Z"/> </g> <g transform="matrix(0.881872,0,0,2.46054,898.868,-426.345)"> <path d="M243.277,255.765C300.084,255.765 346.204,301.885 346.204,358.692C346.204,415.5 300.084,461.62 243.277,461.62C186.469,461.62 140.349,415.5 140.349,358.692C140.349,301.885 186.469,255.765 243.277,255.765ZM243.277,285.147C283.867,285.147 316.822,318.102 316.822,358.692C316.822,399.283 283.867,432.238 243.277,432.238C202.686,432.238 169.731,399.283 169.731,358.692C169.731,318.102 202.686,285.147 243.277,285.147Z"/> </g> <g transform="matrix(0.163176,0,0,0.455283,1075.63,125.448)"> <path d="M738.662,210.755L706.107,210.755L706.107,187.741L797.598,187.741L797.598,210.755L765.043,210.755L765.043,285.968L738.662,285.968L738.662,210.755Z" style="fill-rule:nonzero;"/> <path d="M882.494,187.741L921.645,187.741L921.645,285.968L895.544,285.968L895.544,216.227L874.355,262.113L852.605,262.113L832.399,217.069L832.399,285.968L806.298,285.968L806.298,187.741L845.449,187.741L863.551,229.979L882.494,187.741Z" style="fill-rule:nonzero;"/> </g> <g transform="matrix(1.29923,0,0,3.62502,-221.238,-909.677)"> <path d="M321.899,366.125C323.341,369.493 324.137,373.201 324.137,377.093C324.137,392.545 311.592,405.09 296.14,405.09C280.689,405.09 268.144,392.545 268.144,377.093C268.144,361.642 280.689,349.097 296.14,349.097C299.963,349.097 303.608,349.865 306.925,351.259C303.078,353.027 300.421,356.923 300.421,361.433C300.421,367.651 305.469,372.699 311.687,372.699C316.226,372.699 320.141,370.009 321.899,366.125Z" /> </g> <g transform="matrix(1.29923,0,0,3.62502,728.653,-909.677)"> <path d="M321.899,366.125C323.341,369.493 324.137,373.201 324.137,377.093C324.137,392.545 311.592,405.09 296.14,405.09C280.689,405.09 268.144,392.545 268.144,377.093C268.144,361.642 280.689,349.097 296.14,349.097C299.963,349.097 303.608,349.865 306.925,351.259C303.078,353.027 300.421,356.923 300.421,361.433C300.421,367.651 305.469,372.699 311.687,372.699C316.226,372.699 320.141,370.009 321.899,366.125Z" /> </g> <g transform="matrix(0.971518,0,0,2.71067,27.0858,-770.155)"> <path d="M274.904,434.095C275.232,434.716 275.725,434.289 276.023,433.993C286.912,423.151 301.55,416.508 317.637,416.508C351.239,416.508 378.519,445.488 378.519,481.184C378.519,516.88 351.239,545.86 317.637,545.86C302.055,545.86 287.832,539.628 277.059,529.383C276.572,528.921 275.67,528.246 274.904,529.012L274.904,600.917L248.208,600.917L248.208,419.137L274.904,419.137L274.904,434.095ZM274.904,492.174L274.904,470.194C279.617,453.379 294.874,441.049 312.945,441.049C334.771,441.049 352.49,459.033 352.49,481.184C352.49,503.335 334.771,521.319 312.945,521.319C294.874,521.319 279.617,508.99 274.904,492.174Z"/> </g> <g transform="matrix(1.96087,0,0,3.12154,308.869,-1135.7)"> <rect x="256.756" y="431.397" width="13.227" height="157.57"/> </g> <g transform="matrix(0.971518,0,0,2.71067,27.0858,-770.155)"> <path d="M706.677,543.386L644.13,361.933L670.826,361.933C670.826,361.933 710.472,477.477 718.757,500.983C719.052,501.822 719.945,502.96 720.534,502.971C721.123,502.981 722.001,501.865 722.29,501.046C730.575,477.539 770.242,361.933 770.242,361.933L796.938,361.933L734.391,543.386L706.677,543.386Z"/> </g> <g transform="matrix(0.971518,0,0,2.71067,27.0858,-770.155)"> <path d="M886.739,406.452C886.789,405.869 887.083,405.963 887.083,405.963C887.083,405.963 887.482,405.935 887.943,406.575L979.926,543.386L1008.9,543.386L1008.9,361.606L982.209,361.606L982.209,497.068C982.209,497.854 981.858,497.741 981.858,497.741C981.858,497.741 981.427,497.772 980.944,497.053C965.722,474.43 890.097,361.933 890.097,361.933L860.043,361.933L860.043,543.386L886.739,543.386L886.739,406.452Z"/> </g> <g transform="matrix(0.971518,0,0,2.71067,27.0858,-770.155)"> <path d="M624.012,476.644L624.012,543.386L650.707,543.386L650.707,473.999C650.707,434.584 631.107,416.508 601.478,416.508C579.464,416.508 568.075,428.363 564.234,433.039C563.3,434.176 562.844,434.883 562.844,434.883L561.775,432.082L561.775,419.137L535.079,419.137L535.079,543.386L561.775,543.386L561.775,477.843C561.775,452.898 574.131,440.113 594.635,440.113C616.451,440.113 623.958,456.063 624.012,476.644Z"/> </g> <g transform="matrix(0.971518,0,0,2.71067,27.0858,-770.155)"> <path d="M493.172,500.419C495.48,501.788 512.703,511.789 513.9,512.53C503.509,531.983 486.198,545.86 456.055,545.86C416.952,545.86 391.38,517.38 391.38,481.684C391.38,445.988 420.36,417.008 456.055,417.008C485.44,417.008 520.803,435.597 520.098,490.762L417.045,490.762C417.045,490.762 415.912,490.722 415.755,491.286C415.639,491.704 415.843,492.295 416.058,493.049C421.007,510.477 437.051,523.257 456.055,523.257C472.263,523.257 486.316,513.963 493.172,500.419ZM492.852,467.432C492.699,467.937 491.983,467.851 491.983,467.851L418.686,467.851C418.686,467.851 417.525,467.945 417.35,466.934C417.259,466.404 417.648,465.715 418.113,464.68C424.617,450.203 439.167,440.111 456.055,440.111C473.551,440.111 487.16,448.618 492.533,466.026C492.718,466.624 492.944,467.128 492.852,467.432Z"/> </g> </g> </g> </svg><ul class="prs"><li>#41529<i>open</i></li><li>#41518<i>open</i></li><li>#41519<i>open</i></li><li>#41510<i>open</i></li></ul></div>
           <div class="card-body">
-            <div class="card-meta"><span>Dec 2026</span><span class="badge open">5 open PRs</span></div>
-            <h3>OpenVINO and PyTorch-Ignite: open pull requests</h3>
-            <p class="one">Four fixes for wrong results and compile failures in OpenVINO's CPU plugin on Arm, and AMP support on Apple GPUs in Ignite. All are in review.</p>
+            <div class="card-meta"><span>Dec 2026</span><span class="badge open">4 open PRs</span></div>
+            <h3>OpenVINO: Arm CPU plugin fixes</h3>
+            <p class="one">Four fixes for wrong integer results, overwritten registers and a compile failure in OpenVINO's CPU plugin on Arm, each with new tests. All four are in review.</p>
           </div>
         </a>
         <template id="p-oss">
           <header class="sheet-head">
-            <div class="card-meta"><span>Dec 2026</span><span class="badge open">5 open PRs</span></div>
-            <h2>OpenVINO and PyTorch-Ignite: open pull requests</h2>
-            <p class="where">Open source · C++, Python · in review, none merged yet</p>
+            <div class="card-meta"><span>Dec 2026</span><span class="badge open">4 open PRs</span></div>
+            <h2>OpenVINO: Arm CPU plugin fixes</h2>
+            <p class="where">Open source · C++, aarch64 JIT · in review, none merged yet</p>
           </header>
           
           <div class="sheet-body">
-          <ul class="tags"><li>OpenVINO</li><li>C++</li><li>Arm (aarch64)</li><li>PyTorch-Ignite</li><li>Testing</li></ul>
+          <ul class="tags"><li>OpenVINO</li><li>C++</li><li>Arm (aarch64)</li><li>JIT emitters</li><li>Testing</li></ul>
           <ul>
             <li><b>OpenVINO: integer ReduceL2 on Arm</b> (#41529). The decomposition squared and summed integers in the input type, so they overflowed: a u8 input with norm 51 returned 16. Integer inputs are now computed in f32 and rounded back, with new CPU and transformation tests.</li>
             <li><b>OpenVINO: TopK on integer types</b> (#41518). Without a JIT kernel, the reference path read i32, i8 and u8 data as float, which gave wrong values for negative inputs and read past the buffer for 8-bit types. The reference is now templated on the data type.</li>
             <li><b>OpenVINO: Arm IsFinite and IsInf emitters</b> (#41519). The JIT emitters overwrote their input register, so another consumer of the same value read the wrong data (all zeros, or -inf turned into +inf). They now write to the destination register.</li>
             <li><b>OpenVINO: AdaptiveMaxPool with i64 indices</b> (#41510). Models with the default i64 index type failed to compile on the CPU plugin. ConvertPrecision now handles this op, as it already did for MaxPool and TopK.</li>
-            <li><b>PyTorch-Ignite: AMP on MPS</b> (#3998, fixes #2977). The supervised trainer and evaluator now allow <code>amp_mode="amp"</code> on Apple GPUs, choose the right autocast device and create an MPS gradient scaler.</li>
           </ul>
           <div class="links">
             <a href="https://github.com/openvinotoolkit/openvino/pull/41529" target="_blank" rel="noopener">OpenVINO #41529 ↗</a>
             <a href="https://github.com/openvinotoolkit/openvino/pull/41518" target="_blank" rel="noopener">OpenVINO #41518 ↗</a>
             <a href="https://github.com/openvinotoolkit/openvino/pull/41519" target="_blank" rel="noopener">OpenVINO #41519 ↗</a>
             <a href="https://github.com/openvinotoolkit/openvino/pull/41510" target="_blank" rel="noopener">OpenVINO #41510 ↗</a>
-            <a href="https://github.com/pytorch/ignite/pull/3998" target="_blank" rel="noopener">Ignite #3998 ↗</a>
           </div>
         </div>
         </template>
