@@ -49,7 +49,7 @@
     <p class="eyebrow">Scientific machine learning · Computational materials science · Deep learning · ML systems · LLM agents</p>
     <h1>Sunraj Patel</h1>
     <p class="intro">I'm a final-year B.Tech student in Materials Science and Engineering at IIT Kanpur, with a minor in Machine Learning. My research asks how models can carry enough scientific structure to <span class="circ">stay reliable</span> outside the data they were trained on: physics built into neural networks, ML screening <span class="uline">checked against first-principles calculations</span>, and evaluation that doesn't leak.</p>
-    <p class="intro second">I also build systems: three PyTorch PRs (AOTAutograd, MPS, Inductor; one merged), an LLM inference engine for Apple Silicon, and a low-latency C++20 order book for Nasdaq ITCH data.</p>
+    <p class="intro second">I also build systems: three PyTorch PRs (AOTAutograd, MPS, Inductor; one merged), open PRs to OpenVINO and PyTorch-Ignite, an LLM inference engine for Apple Silicon, and a low-latency C++20 order book for Nasdaq ITCH data.</p>
     <ul class="stats" aria-label="At a glance">
       <li><b>1</b>journal paper</li>
       <li><b>1</b>arXiv preprint</li>
@@ -339,6 +339,41 @@
             <a href="https://github.com/pytorch/pytorch/commit/4663760e67e6edf7317eaae0a6dbd10bb68f2e0f" target="_blank" rel="noopener">Merged commit ↗</a>
             <a href="https://github.com/pytorch/pytorch/pull/209214" target="_blank" rel="noopener">PR #209214 ↗</a>
             <a href="https://github.com/pytorch/pytorch/pull/209189" target="_blank" rel="noopener">PR #209189 ↗</a>
+          </div>
+        </div>
+        </template>
+      </article>
+      <article class="card" data-tags="systems ml">
+        <a class="card-link" href="#p-oss" aria-label="Open OpenVINO and PyTorch-Ignite pull requests">
+          <div class="cover stat" aria-hidden="true"><b>5</b><span>open PRs: OpenVINO and PyTorch-Ignite</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span>Dec 2026</span><span class="badge open">5 open PRs</span></div>
+            <h3>OpenVINO and PyTorch-Ignite: open pull requests</h3>
+            <p class="one">Four fixes for wrong results and compile failures in OpenVINO's CPU plugin on Arm, and AMP support on Apple GPUs in Ignite. All are in review.</p>
+          </div>
+        </a>
+        <template id="p-oss">
+          <header class="sheet-head">
+            <div class="card-meta"><span>Dec 2026</span><span class="badge open">5 open PRs</span></div>
+            <h2>OpenVINO and PyTorch-Ignite: open pull requests</h2>
+            <p class="where">Open source · C++, Python · in review, none merged yet</p>
+          </header>
+          
+          <div class="sheet-body">
+          <ul class="tags"><li>OpenVINO</li><li>C++</li><li>Arm (aarch64)</li><li>PyTorch-Ignite</li><li>Testing</li></ul>
+          <ul>
+            <li><b>OpenVINO: integer ReduceL2 on Arm</b> (#41529). The decomposition squared and summed integers in the input type, so they overflowed: a u8 input with norm 51 returned 16. Integer inputs are now computed in f32 and rounded back, with new CPU and transformation tests.</li>
+            <li><b>OpenVINO: TopK on integer types</b> (#41518). Without a JIT kernel, the reference path read i32, i8 and u8 data as float, which gave wrong values for negative inputs and read past the buffer for 8-bit types. The reference is now templated on the data type.</li>
+            <li><b>OpenVINO: Arm IsFinite and IsInf emitters</b> (#41519). The JIT emitters overwrote their input register, so another consumer of the same value read the wrong data (all zeros, or -inf turned into +inf). They now write to the destination register.</li>
+            <li><b>OpenVINO: AdaptiveMaxPool with i64 indices</b> (#41510). Models with the default i64 index type failed to compile on the CPU plugin. ConvertPrecision now handles this op, as it already did for MaxPool and TopK.</li>
+            <li><b>PyTorch-Ignite: AMP on MPS</b> (#3998, fixes #2977). The supervised trainer and evaluator now allow <code>amp_mode="amp"</code> on Apple GPUs, choose the right autocast device and create an MPS gradient scaler.</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/openvinotoolkit/openvino/pull/41529" target="_blank" rel="noopener">OpenVINO #41529 ↗</a>
+            <a href="https://github.com/openvinotoolkit/openvino/pull/41518" target="_blank" rel="noopener">OpenVINO #41518 ↗</a>
+            <a href="https://github.com/openvinotoolkit/openvino/pull/41519" target="_blank" rel="noopener">OpenVINO #41519 ↗</a>
+            <a href="https://github.com/openvinotoolkit/openvino/pull/41510" target="_blank" rel="noopener">OpenVINO #41510 ↗</a>
+            <a href="https://github.com/pytorch/ignite/pull/3998" target="_blank" rel="noopener">Ignite #3998 ↗</a>
           </div>
         </div>
         </template>
