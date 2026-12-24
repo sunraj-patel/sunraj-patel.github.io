@@ -410,3 +410,6 @@ dialog.sheet::backdrop { background: rgba(20,22,21,.55); backdrop-filter: blur(4
 .cover.brand .prs li i { font-style: normal; font-size: 10px; color: var(--muted); }
 .cover.brand .prs li.m { border-color: var(--green); }
 .cover.brand .prs li.m i { color: var(--green); font-weight: 600; }
+.cover.brand .logo-ig { width: 58%; height: auto; }
+.cover.brand .ov-dot { fill: #e8a06f; }
+[data-theme="dark"] .cover.brand .ov-dot { fill: #f3c39f; }
